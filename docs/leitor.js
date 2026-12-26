@@ -41,8 +41,10 @@ const R=[[/consorcio/,'Despesas Bancárias','Consórcio'],[/consignado/,'Despesa
  [/academia|smart ?fit|bluefit|natacao|futebol|wellhub|gympass|total ?pass/,'Família','Esportes'],[/curso|udemy|alura|faculdade|universidade|hotmart|duolingo|ingles/,'Família','Cursos'],
  [/apostas?|\bbet|betano|loteria|loterica|sportingbet/,'Pessoais','Apostas com jogos'],
  [/calcado|sapato|\btenis\b|centauro|netshoes|arezzo|havaianas/,'Pessoais','Calçados'],[/renner|riachuelo|\bc&a\b|\bcea\b|\bzara\b|marisa|hering|shein|roupa|pernambucanas/,'Pessoais','Roupas'],
- [/salao|cabeleir|barbearia|barbeiro|manicure|\bunha/,'Pessoais','Gastos com beleza'],[/boticario|natura\b|sephora|perfum|cosmetic|estetica|avon/,'Pessoais','Estética'],[/oculos|otica|relogio|joalheria|vivara/,'Pessoais','Acessórios']];
-const RE=[[/emprestimo|credito pessoal|consignado/,'Empréstimos'],[/1a? ?parc.*13|13.*1a? ?parc|primeira parcela do (13|decimo)/,'1ª parcela 13°'],[/2a? ?parc.*13|13.*2a? ?parc|segunda parcela do (13|decimo)/,'2ª parcela 13°'],[/\bferias\b/,'Férias'],[/bonus|\bplr\b|participacao nos lucros/,'Bônus'],[/salario|folha|proventos|remuneracao|pagto de sal|\bsal\b/,'Salário'],[/\bvendas?\b|vendi/,'Vendas'],[/renda extra|freela|\bbico\b/,'Renda Extra']];
+ [/salao|cabeleir|barbearia|barbeiro|manicure|\bunha/,'Pessoais','Gastos com beleza'],[/boticario|natura\b|sephora|perfum|cosmetic|estetica|avon/,'Pessoais','Estética'],[/oculos|otica|relogio|joalheria|vivara/,'Pessoais','Acessórios'],
+ [/\banuidade\b/,'Despesas Bancárias','Anuidade'],[/(cesta|pacote) (de )?servic|mensalidade (da |de )?(conta|pacote|cesta)/,'Despesas Bancárias','Mensalidades'],[/\btarifas?\b|^tar\b/,'Despesas Bancárias','Tarifas'],[/\biof\b/,'Despesas Bancárias','Outros'],
+ [/entre contas|mesma titularidade|mesmo titular/,'Pessoais','Transferência entre contas titular']];
+const RE=[[/emprestimo|credito pessoal|consignado/,'Empréstimos'],[/1a? ?parc.*13|13.*1a? ?parc|primeira parcela do (13|decimo)/,'1ª parcela 13°'],[/2a? ?parc.*13|13.*2a? ?parc|segunda parcela do (13|decimo)/,'2ª parcela 13°'],[/\bferias\b/,'Férias'],[/bonus|\bplr\b|participacao nos lucros/,'Bônus'],[/salario|folha|proventos|remuneracao|pagto de sal|\bsal\b/,'Salário'],[/\bvendas?\b|vendi/,'Vendas'],[/renda extra|freela|\bbico\b/,'Renda Extra'],[/entre contas|mesma titularidade|mesmo titular/,'Recebimento de outra conta titular']];
 const RI=[[/\bcdb\b|\brdb\b/,'CDB'],[/poupanca|\bpoup\b/,'Poupança'],[/tesouro/,'Tesouro Direto'],[/\bacoes\b|\bacao\b|\bb3\b|corretora/,'Ações']];
 const PG=[[/\bpix\b/,'Pix'],[/boleto|pagto? (de )?titulo|pag\w* titulo/,'Boleto'],[/deb(ito)?\.? ?(em )?(aut|conta)|conta em debito/,'Débito em conta'],[/(cartao|compra|no|visa|master) ?(de|no|em|com)? ?debito|\bdebito\b.*cartao|visa electron|maestro|compra deb/,'Cartão de Débito'],[/cartao de credito|no credito|cartao/,'Cartão de Crédito'],[/dinheiro|em especie/,'Dinheiro']];
 function codigos(t){const e=[],d=[],s=[],i=[],p=[];for(const l of String(t).split('\n')){const m=l.match(/^(([EDIP])\d+(?:\.\d+)?) [^:]*: (.+)$/);if(m)({E:e,D:/\./.test(m[1])?s:d,I:i,P:p})[m[2]].push({c:m[1],n:sem(m[3])})}return {e,d,s,i,p}}
@@ -143,7 +145,7 @@ function arquivo(ls,cod,hoje=new Date(),vaos=raiz.LEITOR.vaos){raiz.LEITOR.vaos=
   if(x.fat){if(PAGF.test(y)&&(x.q<0||/recebido|efetuado|obrigado|pagto/.test(y)))continue;t=x.q<0||/estorno|devolu/.test(y)?'e':'d'}
   else if(x.q<0)t='d';else if(!x.q&&SAI.test(y)&&!ENT.test(y))t='d';else if(x.q>0||marca)t='e';else if(x.sec)t=x.sec>0?'e':'d';else t=ENT.test(y)?'e':'d';
   if(t==='d'&&!x.fat&&INV.test(y)&&!/resgate/.test(y))t='i';
-  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,x:1,...g})}
+  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,tx:x.n,x:1,...g})}
  return out}
 
 /* BANCO: primeiro o nome do arquivo, depois o topo do documento (antes da primeira movimentação) e, por fim, endereço de site ou ouvidoria em qualquer parte. Nome de banco dentro de uma movimentação não vale: é de quem recebeu ou pagou */

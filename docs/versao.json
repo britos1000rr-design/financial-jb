@@ -1,18 +1,37 @@
 {
- "n": "1.12",
- "id": "33ca92dc3310",
+ "n": "1.15",
+ "id": "64fd841a351e",
  "versoes": [
+  {
+   "n": "1.15",
+   "novidades": [
+    "Em Despesas Bancárias: Consórcio, Empréstimos, Empréstimo Pessoal, Consignado e no Cartão, Crediário e Limite de Conta",
+    "Empréstimos nas entradas: as parcelas entram sozinhas na base, a partir do primeiro vencimento que você escolher, com aviso no sino"
+   ]
+  },
+  {
+   "n": "1.14",
+   "novidades": [
+    "Detalhes do item na lista do arquivo: toque no texto para ver a linha original e o que foi lido",
+    "O quadradinho marca o item"
+   ]
+  },
+  {
+   "n": "1.13",
+   "novidades": [
+    "Em Premissas de Entradas: Recebimento de outra conta titular"
+   ]
+  },
   {
    "n": "1.12",
    "novidades": [
-    "No empréstimo, escolha o mês e o dia do primeiro vencimento"
+    "Em Pessoais: Transferência entre contas titular e Recebimento de outra conta titular"
    ]
   },
   {
    "n": "1.11",
    "novidades": [
-    "Novas subcategorias em Despesas Bancárias: Consórcio, Empréstimos, Crediário, Limite de Conta e outras",
-    "Empréstimos nas entradas, com as parcelas lançadas sozinhas e aviso no sino"
+    "Categoria Despesas Bancárias, com Tarifas, Mensalidades, Anuidade e Outros"
    ]
   },
   {
@@ -58,32 +77,11 @@
     "Campo Banco nos lançamentos feitos à mão",
     "Campo Banco ao editar um lançamento"
    ]
-  },
-  {
-   "n": "1.3",
-   "novidades": [
-    "Botão Apagar na lista do arquivo, com Desfazer",
-    "Nome do banco guardado em cada lançamento do extrato",
-    "Textos da lista em uma linha só"
-   ]
-  },
-  {
-   "n": "1.2",
-   "novidades": [
-    "Aviso de versão nova ao abrir, com um botão para atualizar"
-   ]
-  },
-  {
-   "n": "1.1",
-   "novidades": [
-    "Lista do arquivo com o nome do estabelecimento",
-    "Tipo do lançamento com as palavras do arquivo"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "3963c9780eac40b3e887a6b271b3ce2cd00676ede6a6efcc30caf7e58f8ef4ec",
+  "atualiza.js": "63797ef4737b89820f05170e98aeafeb0d9617efffc6529fb6bf3a105b06ba1b",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -95,8 +93,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "ab436d742241364bb0a62fd74e1421f2ac08b5d53ef8e5a60b2f875d15eeaffc",
-  "leitor.js": "405d5f30059485f674e31e2787e0ea34ca2361800a4f343cc2c638c327edf75b",
+  "index.html": "c7b9ae1b26f4c6dde2b1956b02018a7cad6c096ae3f78c0da068cc344327b064",
+  "leitor.js": "7ef4ff3e127509c5dabe7a9eee72af6cce7e227e6e73de90d0192b7c2b5d81fa",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
