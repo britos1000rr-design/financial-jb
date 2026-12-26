@@ -1,7 +1,14 @@
 {
- "n": "1.3",
- "id": "6b435c3c0bcd",
+ "n": "1.4",
+ "id": "aad6dbd456a6",
  "versoes": [
+  {
+   "n": "1.4",
+   "novidades": [
+    "Campo Banco nos lançamentos feitos à mão",
+    "Campo Banco ao editar um lançamento"
+   ]
+  },
   {
    "n": "1.3",
    "novidades": [
@@ -32,7 +39,7 @@
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "f71df11fcb0dbcea4aca8edb1e12b60ec5cfea9014f0672d2850a2ac2667e73b",
+  "atualiza.js": "a3552e66a50ee87e99fa4bcd24fedbeb08b27b2cfa7da372f04bf7834e6fc7d3",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -44,7 +51,7 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "d4d20bda57d01dbe907bac882b45e82a34d37587e8460202ff74822c86f1a31e",
+  "index.html": "cafff34499f07e03d965e128927814734db084076c0fa5a92122ddba9157db2c",
   "leitor.js": "a187bfb72b4568a2ffda5cbff628a74bbedec46279ac58b402a8eda6d37add31",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
