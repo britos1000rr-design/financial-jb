@@ -47,6 +47,12 @@ const R=[[/prestamista|seguro (d[eo] )?(cartao|conta|credito|emprestimo)|seguro 
 const RE=[[/emprestimo|credito pessoal|consignado/,'Empréstimos'],[/1a? ?parc.*13|13.*1a? ?parc|primeira parcela do (13|decimo)/,'1ª parcela 13°'],[/2a? ?parc.*13|13.*2a? ?parc|segunda parcela do (13|decimo)/,'2ª parcela 13°'],[/\bferias\b/,'Férias'],[/bonus|\bplr\b|participacao nos lucros/,'Bônus'],[/salario|folha|proventos|remuneracao|pagto de sal|\bsal\b/,'Salário'],[/\bvendas?\b|vendi/,'Vendas'],[/renda extra|freela|\bbico\b/,'Renda Extra'],[/entre contas|mesma titularidade|mesmo titular/,'Recebimento de outra conta titular']];
 const RI=[[/\bcdb\b|\brdb\b/,'CDB'],[/poupanca|\bpoup\b/,'Poupança'],[/tesouro/,'Tesouro Direto'],[/\bacoes\b|\bacao\b|\bb3\b|corretora/,'Ações']];
 const PG=[[/\bpix\b/,'Pix'],[/boleto|pagto? (de )?titulo|pag\w* titulo/,'Boleto'],[/deb(ito)?\.? ?(em )?(aut|conta)|conta em debito/,'Débito em conta'],[/(cartao|compra|no|visa|master) ?(de|no|em|com)? ?debito|\bdebito\b.*cartao|visa electron|maestro|compra deb/,'Cartão de Débito'],[/cartao de credito|no credito|cartao/,'Cartão de Crédito'],[/dinheiro|em especie/,'Dinheiro']];
+/* FORMA DE PAGAMENTO no arquivo. PF = escrita na linha; PD = só deduzida, para a pessoa conferir: no extrato da conta, "compra cartão" sem dizer qual sai na hora, como débito, e tarifa sai direto da conta */
+const PF=[[/\bpix\b|\bqr ?code\b|\bqrs\b/,'Pix'],[/\bdeb(ito)?\.? ?(em )?(autom?\w*|conta)\b|conta em debito/,'Débito em conta'],[/\bboleto|\b(pag\w*|pgto|liq\w*)\.? ?(de |do )?(tit(ulo)?s?|cobranca)\b|\b(pag\w*|pgto) (de )?contas? eletr/,'Boleto'],
+ [/\b(cartao|compras?|no|visa|master(card)?|mc|elo)\b.{0,14}\bdeb(ito)?\b|\b(deb(ito)?|db)\b.{0,6}\b(cartao|visa|master(card)?|mc|elo)\b(?!.*\bcred)|visa electron|\bmaestro\b|\brshop\b|\bredeshop\b/,'Cartão de Débito'],
+ [/\bcartao (de )?cred(ito)?\b|\bno credito\b|\bcompras?\b.{0,20}\bcred(ito)?\b|\bcred(ito)? (a )?vista\b|\bcompra parc|\bcartao virtual\b/,'Cartão de Crédito'],[/\bdinheiro\b|em especie|\bsaque\b/,'Dinheiro']];
+const PD=[[/\bcompras?\b.*\bcartao\b|\bcartao\b.*\bcompras?\b/,'Cartão de Débito'],[/\bcartao\b/,'Cartão de Crédito'],[/\btarifas?\b|^tar\b|\bcesta\b|\biof\b|\bdeb(ito)?\b/,'Débito em conta']];
+function forma(t,k,fat){if(fat)return {p:acha(k.p,'Cartão de Crédito'),pd:0};const x=sem(t).replace(/[*_]/g,' '),de=l=>acha(k.p,l.find(r=>r[0].test(x))?.[1]||'\0'),c=de(PF)||k.p.find(y=>palavra(x,y.n))?.c;return c?{p:c,pd:0}:{p:de(PD),pd:1}}
 function codigos(t){const e=[],d=[],s=[],i=[],p=[];for(const l of String(t).split('\n')){const m=l.match(/^(([EDIP])\d+(?:\.\d+)?) [^:]*: (.+)$/);if(m)({E:e,D:/\./.test(m[1])?s:d,I:i,P:p})[m[2]].push({c:m[1],n:sem(m[3])})}return {e,d,s,i,p}}
 const acha=(l,n)=>l.find(x=>x.n===sem(n))?.c||'',palavra=(t,n)=>n.length>2&&new RegExp('(^|[^a-z0-9])'+n.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'([^a-z0-9]|$)').test(t);
 /* nome igual ao de uma premissa da pessoa vale mais que as palavras conhecidas; nomes repetidos em duas categorias, como Outros, não contam */
@@ -145,7 +151,7 @@ function arquivo(ls,cod,hoje=new Date(),vaos=raiz.LEITOR.vaos){raiz.LEITOR.vaos=
   if(x.fat){if(PAGF.test(y)&&(x.q<0||/recebido|efetuado|obrigado|pagto/.test(y)))continue;t=x.q<0||/estorno|devolu/.test(y)?'e':'d'}
   else if(x.q<0)t='d';else if(!x.q&&SAI.test(y)&&!ENT.test(y))t='d';else if(x.q>0||marca)t='e';else if(x.sec)t=x.sec>0?'e':'d';else t=ENT.test(y)?'e':'d';
   if(t==='d'&&!x.fat&&INV.test(y)&&!/resgate/.test(y))t='i';
-  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,tx:x.n,x:1,...g})}
+  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?g:h;g=t==='d'?{...g,...forma([x.n,x.base||''].join(' '),k,x.fat)}:{...g,p:''};out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,tx:x.n,x:1,...g})}
  return out}
 
 /* BANCO: primeiro o nome do arquivo, depois o topo do documento (antes da primeira movimentação) e, por fim, endereço de site ou ouvidoria em qualquer parte. Nome de banco dentro de uma movimentação não vale: é de quem recebeu ou pagou */

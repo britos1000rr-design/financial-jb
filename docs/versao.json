@@ -1,7 +1,14 @@
 {
- "n": "1.19",
- "id": "862245dac21b",
+ "n": "1.20",
+ "id": "fa951c3558c2",
  "versoes": [
+  {
+   "n": "1.20",
+   "novidades": [
+    "Forma de pagamento lida no arquivo já aparece em cada item da lista: é só conferir",
+    "Mais textos de extrato reconhecidos: débito, crédito, boleto, saque e tarifas"
+   ]
+  },
   {
    "n": "1.19",
    "novidades": [
@@ -71,17 +78,11 @@
    "novidades": [
     "Excluir vários lançamentos de uma vez na Base de dados, com Desfazer"
    ]
-  },
-  {
-   "n": "1.8",
-   "novidades": [
-    "Botão Enviar os verdes na lista do arquivo"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "bab9c8e4910cb0c62583d553f4f57720805f3715aeced187fe6c152f150276ed",
+  "atualiza.js": "b9959d208358f464647a762df5cacddb026fd0ee8cfcfd060eaefe25da21ecb7",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -93,8 +94,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "263158356e75111bf67240c47746bdd022d884ddbe5855a410fee5d386bb7ef7",
-  "leitor.js": "1cc1189aa5459806d456965c124792b710edb5cc5cd629025c20b1af55a4d78a",
+  "index.html": "b1c33c16b70beac61bc3acb449406c13a4cadf3f4d1debb1ea7282b24302bcb8",
+  "leitor.js": "337a8a2f000268199e8998427753e131e7414e57d5dee7670c0a411e8d8ecbb1",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
