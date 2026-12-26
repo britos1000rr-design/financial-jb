@@ -26,6 +26,10 @@ r("'Não encontrei lançamentos. Diga o valor, o dia e o que foi, ou confira o a
 r("const CDN='https://cdn.jsdelivr.net/npm/'","const CDN='lib/'")
 r("s.integrity=h;s.crossOrigin='anonymous';","")
 r("'pdfjs-dist@3.11.174/build/pdf.min.js'","'pdf.min.js'");r("'pdfjs-dist@3.11.174/build/pdf.worker.min.js'","'pdf.worker.min.js'");r("'xlsx@0.18.5/dist/xlsx.full.min.js'","'xlsx.full.min.js'")
+# espaço entre as linhas do PDF: diz a qual movimentação pertence uma linha extra
+r("const out=[];for(let n=1;n<=d.numPages;n++){","const out=[],vaos=[];for(let n=1;n<=d.numPages;n++){")
+r("for(const r of ls)out.push(r.p.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join('  '))}","ls.forEach((r,i)=>{vaos.push(i?ls[i-1].y-r.y:99);out.push(r.p.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join('  '))})}")
+r("Baixe o extrato em PDF pelo site ou aplicativo do banco.'};return out}","Baixe o extrato em PDF pelo site ou aplicativo do banco.'};LEITOR.vaos=vaos;return out}")
 # textos
 r("O Claude lê este texto, na sua conta, para separar os lançamentos.","O texto é separado aqui no aparelho. Diga o valor, o dia e o que foi.")
 r("O texto do arquivo é enviado ao Claude, na sua conta, para montar a lista e sugerir as categorias. Você pode trocar antes de salvar.","O arquivo é lido aqui no aparelho e não é enviado para fora. Confira a lista e troque as categorias antes de salvar.")

@@ -75,9 +75,24 @@ const comAno=(x,fim)=>{let a=x.a;if(!a){a=fim.getFullYear();if(new Date(a,x.m-1,
 const FORA=/\bsaldo\b|^\W*(sub ?)?total\b(?! ?pass)|total (de|da|do|geral|a pagar|desta)|^\W*limite|limite (de|disp|total|credito)|^\W*(data de )?vencimento|^\W*periodo|pagamento minimo|^\W*emissao|melhor dia|proximas? faturas?|parcelas futuras|encargos|\bcnpj\b.*\bagencia\b/;
 const ENT=/recebid|recebimento|\bcredito\b(?! imob)|^cred\b|\bcred\b|salario|deposito|estorno|reembolso|rendimento|\brend\b|resgate|proventos|devolu|cashback|\bvenda/,SAI=/enviad|\bcompra\b|\bsaque|tarifa|\bdeb\b|\bdebito\b|\bpagto|pagamento/,INV=/aplicacao|\baplic\b|\bcdb\b|\brdb\b|poupanca|tesouro direto|compra de acoes/,PAGF=/pagamento (recebido|efetuado|de fatura|on ?line|em|fatura)|pagto|obrigado pelo pagamento|^\W*pagamento\W*$/;
 
+/* NOME E TIPO: "PIX ENVIADO MARIA SILVA" vira tipo "PIX ENVIADO" e nome "MARIA SILVA", com as palavras do próprio arquivo */
+const INI=new Set('pix ted doc tev transf transferencia compra compras pagamento pagto pgto pag deb debito cred credito saque deposito dep tarifa tar estorno aplicacao aplic resgate rendimento rend sispag recebimento recebido recebida boleto liberacao devolucao cobranca envio enviado enviada emissao rshop'.split(' ')),MEIO=new Set([...INI,...'aut automatico automatica autom conta cc qr qrs qrcode code din dinamico est estatico chave agendado agendada efetuado efetuada realizado realizada env rec cartao cart visa mastercard master elo mc maestro electron nacional internacional parcelada parcelado vista fatura titulo titulos banco outro outros bancos inter entre contas proventos salario salarios bancaria bancario mobile internet int ib on line online servico servicos externa interna'.split(' ')]),LIGA=new Set('de do da no na em com para p por pelo pela via a e c ao - – : / | •'.split(' '));
+/* rótulos e números de documento em volta do nome: DES: MARIA 02/12, "Cp :607-MERCADO", CPF e CNPJ */
+const NUM=/^\(?\d[\d.*-]{3,}(\/\d{4}-\d\d)?\)?$/,tiraRot=t=>{let x=limpa(t).replace(/^["'“]+|["'”]+$/g,'').replace(/^(des|rem|fav|favorecido|remetente|destinat[aá]rio|benefici[aá]rio|pagador|estabelecimento)\s*[:.]\s*/i,'').replace(/^cp\s*:?\s*\d+\s*-\s*/i,'').replace(/^no estabelecimento\s+/i,'').replace(/\s+\d{2}\/\d{2}(\/\d{2,4})?$/,m=>/^\s*\d{2}\/(0\d|1[0-2])/.test(m)&&/^(des|rem|fav)/i.test(limpa(t))?'':m);const w=x.split(' '),b=w.filter(y=>!NUM.test(y));return letras(b.join(' '))?limpa(b.join(' ')):x};
+const letras=t=>/[a-zà-ú]{2}/i.test(t),poda=t=>limpa(t).replace(/^(?:[-–:;,.|•\/\s]+|(?:para|de|do|da|em|com|no|na|p\/)\s+(?=\S))+/i,'').replace(/[-–:;,|•\/\s]+$/,'');
+function separa(t){const w=limpa(t).split(' '),k=x=>sem(x).replace(/^[-–:.,|•(]+|[-–:.,|•)]+$/g,'')||'-';if(!INI.has(k(w[0])))return {tipo:'',nome:tiraRot(t)};let n=1;while(n<w.length&&(MEIO.has(k(w[n]))||LIGA.has(k(w[n]))))n++;let f=n;while(f>1&&LIGA.has(k(w[f-1])))f--;
+ /* número de documento não é nome */
+ const r=w.slice(n),b=r.filter(x=>!NUM.test(x)),nome=poda(tiraRot(poda((b.some(letras)?b:[]).join(' '))));return {tipo:poda(w.slice(0,f).join(' ')),nome:letras(nome)?nome:''}}
+const semDia=t=>{let x=limpa(t);for(let i=0;i<2;i++){const d=dia(x);if(d)x=x.slice(d.f).trim()}return x.replace(/^(às?\s+)?\d{1,2}[:h]\d{2}(:\d{2})?\s*/i,'')};
+/* junta o que a linha traz com as linhas ligadas a ela: o nome é o do estabelecimento; o resto aparece embaixo */
+function monta(own,extra=[]){const e=extra.map(semDia).filter(letras),a=separa(own);let nome=a.nome,t=a.tipo?[a.tipo]:[];const o=[...e];
+ while(!nome&&o.length){const b=separa(o.shift());if(b.nome){nome=poda(b.nome);if(b.tipo)t.push(b.tipo)}else t.push(b.tipo)}
+ if(!nome){nome=t[0]||limpa(own);t=t.slice(1)}
+ return {n:nome,m:[...t,...o.map(poda)].filter(Boolean).join(' · ')}}
+
 /* ARQUIVO */
 const partes=(s,sep)=>{if(sep==='|')return s.split(' | ').map(x=>x.trim());const o=[];let a='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){a+=c;i++}else q=!q}else if(c===sep&&!q){o.push(a.trim());a=''}else a+=c}o.push(a.trim());return o};
-const CAB=[['d',/^(data|date|dt)\b|data (da|do|de)? ?(compra|lanc|mov|transa)/],['x',/saldo|balance/],['b',/debito|saida|\bdeb\b/],['r',/credito|entrada|\bcred\b/],['v',/valor|amount|quantia|montante/],['t',/^(tipo|natureza|d\/c|c\/d|dc)\b/],['n',/descri|historico|lancamento|title|titulo|estabelecimento|detalhe|memo|movimentac|favorecido|transacao/]];
+const CAB=[['d',/^(data|date|dt)\b|data (da|do|de)? ?(compra|lanc|mov|transa)/],['t',/^(tipo|natureza|operacao|d\/c|c\/d|dc)\b/],['x',/saldo|balance/],['b',/debito|saida|\bdeb\b/],['r',/credito|entrada|\bcred\b/],['v',/valor|amount|quantia|montante/],['e',/estabelecimento|favorecido|beneficiario|destinat|\bnome\b|pagador|loja|contraparte/],['n',/descri|detalhe|title|titulo|memo|complemento|observa/],['h',/historico|lancamento|movimentac|transacao/]];
 const cabeca=p=>{const c={};p.forEach((x,i)=>{const y=sem(x);if(!y||y.length>40||/\d{3}/.test(y))return;const k=CAB.find(([,r])=>r.test(y))?.[0];if(k&&(c[k]===undefined))c[k]=i});return c.d!==undefined&&(c.v!==undefined||c.b!==undefined||c.r!==undefined)?c:null};
 /* número de uma célula: com vírgula, com ponto ou inteiro */
 function num(t){const s=String(t??'').trim(),m=s.match(/^\(?\s*([-+\u2212])?\s*(?:R\$)?\s*([-+\u2212])?\s*(\d[\d.,]*)\s*([-\u2212])?\s*([DC])?\s*\)?$/i);if(!m)return null;let v;const n=m[3];
@@ -85,35 +100,50 @@ function num(t){const s=String(t??'').trim(),m=s.match(/^\(?\s*([-+\u2212])?\s*(
  const neg=/^\(/.test(s)||/[-\u2212]/.test((m[1]||'')+(m[2]||'')+(m[4]||''))||/d/i.test(m[5]||'');return {v,q:neg?-1:/\+/.test((m[1]||'')+(m[2]||''))||/c/i.test(m[5]||'')?1:0}}
 function tabela(ls,fim){let sep='';for(const c of ['|',';','\t',',']){const n=ls.filter(s=>partes(s,c).length>2).length;if(n>=Math.max(1,ls.length*.4)&&(c!==','||ls.some(s=>cabeca(partes(s,c))))){sep=c;break}}if(!sep)return null;
  let c=null,fat=false,seq='';const o=[];
- for(let i=0;i<ls.length;i++){const p=partes(ls[i],sep),h=cabeca(p);if(h){c=h;const y=sem(ls[i]);fat=/\btitle\b.*\bamount\b|estabelecimento|portador|parcela|cartao/.test(y)||/fatura/.test(sem(ls.slice(0,i).join(' ')));continue}if(p.length<2)continue;
+ for(let i=0;i<ls.length;i++){const p=partes(ls[i],sep),h=cabeca(p);if(h){c=h;const y=sem(ls[i]);fat=/\btitle\b.*\bamount\b|portador|parcela|cartao/.test(y)||/estabelecimento/.test(y)&&h.t===undefined&&!/pix/.test(sem(ls.join(' ')))||/fatura/.test(sem(ls.slice(0,i).join(' ')));continue}if(p.length<2)continue;
   let k=c;if(!k){const d=p.findIndex(x=>{const y=dia(x);return y&&y.f>=x.trim().length-9});if(d<0)continue;const v=p.map((x,j)=>j!==d&&!dia(x)&&num(x)?j:-1).filter(j=>j>=0);if(!v.length)continue;k={d,v:v.length>1&&v.at(-1)===p.length-1?v.at(-2):v[0],n:p.map((x,j)=>j===d||num(x)?-1:x.length).reduce((a,x,j,l)=>x>l[a]?j:a,0)}}
   const x=dia(p[k.d]||'');let v=null;if(k.v!==undefined&&(v=num(p[k.v]))){const t=sem(p[k.t]??'');if(!v.q&&/^(d|deb|debito|saida|despesa)\b/.test(t))v.q=-1;else if(!v.q&&/^(c|cred|credito|entrada|receita)\b/.test(t))v.q=1}
   else{const b=num(p[k.b]),r=num(p[k.r]);if(b?.v)v={v:b.v,q:-1};else if(r?.v)v={v:r.v,q:1}}
-  if(!x||!v||!v.v)continue;let n=k.n!==undefined?p[k.n]:'';if(!n)n=p.filter((y,j)=>![k.d,k.v,k.b,k.r,k.x,k.t].includes(j)&&/[a-zà-ú]/i.test(y)).join(' ');if(!n&&k.t!==undefined)n=p[k.t];
-  o.push({l:i+1,d:comAno(x,fim),v:v.v,q:v.q,n:limpa(n),fat,i:0})}
+  if(!x||!v||!v.v)continue;const tx=[k.e,k.n,k.h].filter(j=>j!==undefined&&letras(semDia(p[j]||''))).map(j=>limpa(p[j])),tp=k.t!==undefined&&letras(p[k.t]||'')?p[k.t]:'';if(!tx.length){const y=p.filter((y,j)=>![k.d,k.v,k.b,k.r,k.x,k.t].includes(j)&&letras(y)).join(' ');if(y)tx.push(y)}
+  if(!tx.length&&!tp)continue;const a=tx.length>1?{n:'',m:''}:monta(tx[0]||tp);if(tx.length>1){const u=separa(semDia(tx[0]));a.n=u.nome||tiraRot(semDia(tx[0]));a.m=[u.nome&&u.tipo,...tx.slice(1).map(semDia)].filter((y,j,l)=>y&&sem(y)!==sem(a.n)&&l.findIndex(z=>z&&sem(z)===sem(y))===j).join(' · ')}
+  if(tp&&tx.length&&!sem(a.m+' '+a.n).includes(sem(tp)))a.m=[a.m,tp].filter(Boolean).join(' · ');const n=[...tx,tp].join(' ');
+  o.push({l:i+1,d:comAno(x,fim),v:v.v,q:v.q,n:limpa(n),nome:a.n,mov:a.m,fat})}
  return o.length?o:null}
-function texto(ls,fim){const topo=sem(ls.slice(0,60).join('\n')),fat=/fatura|pagamento minimo|limite de credito/.test(topo)&&!/extrato (de|da) conta|conta corrente/.test(topo),o=[];let dh=null,sec=0,saldo=null,falta=null;
- const cor=ls.filter(s=>{const d=dia(s.trim());return d&&!s.trim().slice(d.f).replace(/total.*$/i,'').trim()}).length>1||ls.filter(s=>{const d=dia(s.trim());return d&&/^\s*(total|saldo)/i.test(s.trim().slice(d.f))}).length>0;
- for(let i=0;i<ls.length;i++){const s=ls[i].trim();let x=dia(s),r=x?s.slice(x.f).trim():s;const d2=x&&dia(r);if(d2&&d2.f<r.length&&/^\d{1,2}[\/]\d{1,2}/.test(r)&&!/^\d{1,2}[\/]\d{1,2}\s*$/.test(r))r=r.slice(d2.f).trim();
+/* linhas que não fazem parte de nenhuma movimentação */
+const RUIDO=/pagina|\bsac\b|ouvidoria|0800|www\.|https?:|extrato|emitid|gerad[oa] em|\bagencia\b|\bcnpj\b|atendimento|central de|descricao|historico|lancamentos|\bvalor\b|movimentacoes|deficien|fatura|cliente/;
+const SEMANA=/^[\s,-]*(segunda|terca|quarta|quinta|sexta|sabado|domingo)(-feira)?[\s,]*$/;
+/* vaos[i] = espaço, no papel, entre a linha i e a de cima; sem ele (texto solto), a linha extra fica com a movimentação de cima */
+function texto(ls,fim,vaos){const topo=sem(ls.slice(0,60).join('\n')),fat=/fatura|pagamento minimo|limite de credito/.test(topo)&&!/extrato (de|da) conta|conta corrente/.test(topo);
+ const L=ls.map(t=>{const s=t.trim();let x=dia(s),r=x?s.slice(x.f).trim():s;const d2=x&&/^\d{1,2}\/\d{1,2}(?!\/?\d)\s+\S/.test(r)&&dia(r);if(d2)r=r.slice(d2.f).trim();
   if(!x){const m=s.match(/(?<!\d)(\d{1,2}\/\d{1,2}\/\d{4})(?!\d)/);if(m&&valores(s).length){x=dia(m[1]);r=s.replace(m[1],' ')}}
-  const vs=valores(r),y=sem(r);
+  const vs=valores(r),y=sem(r);return {s,x,r,y,vs,k:FORA.test(y)||/^(total|saldo)/.test(y)?'F':vs.length?'V':x&&(!letras(r)||SEMANA.test(y))?'d':!letras(r)?'':RUIDO.test(y)||s.length>90?'F':x?'D':'X'}});
+ const cor=L.filter((z,i)=>z.k==='d'||z.x&&z.k==='F').length>1,o=[];let ult=null,sec=0,saldo=null,falta=null,run=[],at=null;
+ /* linha com dia e sem valor: começo de uma movimentação quebrada, se o valor vem logo abaixo sem outro dia */
+ const abre=i=>{for(let j=i+1;j<L.length&&j<i+4;j++){if(L[j].k==='V')return !L[j].x;if(L[j].x||L[j].k==='F')return false}return false};
+ const solta=b=>{if(!run.length)return;let c=run.length;if(vaos&&b!==null){const g=[...run.map(i=>vaos[i]),vaos[b]],mx=Math.max(...g);if(mx-Math.min(...g)>1.5)c=g.indexOf(mx);else if(!letras(textoDe(L[b]))&&run.length>1)c=run.length-1}else if(!at&&b!==null)c=0;
+  if(at)for(const i of run.slice(0,c).slice(0,3))if(!vaos||vaos[i]<30)at.ex.push(L[i].s);else break;const ac=run.slice(c).slice(-2).map(i=>L[i].s);run=[];return at||c===0||vaos?ac:[]};
+ const textoDe=z=>z.r.slice(0,z.vs[0].i);
+ for(let i=0;i<L.length;i++){const z=L[i],{r,y,vs}=z;
   if(/total de entradas|^entradas\b|creditos do periodo/.test(y)&&(cor||!vs.length))sec=1;else if(/total de saidas|^saidas\b|debitos do periodo/.test(y)&&(cor||!vs.length))sec=-1;
-  if(x&&(!r||/^(total|saldo)/.test(y)))dh=x;
-  if(FORA.test(y)){if(/saldo/.test(y)&&vs.length)saldo=vs.at(-1).v*(vs.at(-1).q||1);falta=null;continue}
-  if(!vs.length){if(x&&/[a-zà-ú]{3}/i.test(r))falta={x,n:r,i};else if(x)falta={x,n:'',i};else if(falta&&i-falta.i<3&&/[a-zà-ú]{3}/i.test(r))falta.n=limpa(falta.n+' '+r);continue}
-  let n=r.slice(0,vs[0].i),dd=x;
-  if(!dd&&falta&&i-falta.i<4){dd=falta.x;n=falta.n+' '+n}else if(!dd&&cor&&dh)dd=dh;falta=null;if(!dd)continue;
-  n=limpa(n+' '+(vs.length===1?r.slice(vs[0].f):'')).replace(/^[;,|\s-]+|[;,|\s-]+$/g,'').replace(/\s*R\$$/,'');
-  const v=fat?vs.at(-1):vs[0];let q=v.q;if(!fat&&vs.length>1){const z=vs.at(-1),nv=z.v*(z.q||1);if(!q&&saldo!==null){if(Math.abs(saldo+v.v-nv)<.011)q=1;else if(Math.abs(saldo-v.v-nv)<.011)q=-1}saldo=nv}
+  if(z.k==='F'){solta(null);at=null;falta=null;if(z.x)ult=z.x;if(/saldo/.test(y)&&vs.length)saldo=vs.at(-1).v*(vs.at(-1).q||1);continue}
+  if(z.k==='d'){if(abre(i)||cor){solta(null);at=null;falta={x:z.x,t:[],i};ult=z.x}continue}
+  if(z.k==='D'){if(abre(i)){solta(null);at=null;falta={x:z.x,t:[r],i};ult=z.x}else run.push(i);continue}
+  if(z.k==='X'){if(falta&&falta.t.length&&i-falta.i<4)falta.t.push(z.s);else run.push(i);continue}
+  if(z.k!=='V')continue;
+  const ac=solta(i)||[];let dd=z.x||falta?.x||(!fat||cor?ult:null);const pre=falta?falta.t:[];falta=null;if(z.x)ult=z.x;if(!dd){at=null;continue}
+  const own=limpa(textoDe(z)+' '+(vs.length===1?r.slice(vs[0].f):'')).replace(/^[;,|\s-]+|[;,|\s-]+$/g,'').replace(/\s*(R\$|US\$)$/,'');
+  const v=fat?vs.at(-1):vs[0];let q=v.q;if(!fat&&vs.length>1){const w=vs.at(-1),nv=w.v*(w.q||1);if(!q&&saldo!==null){if(Math.abs(saldo+v.v-nv)<.011)q=1;else if(Math.abs(saldo-v.v-nv)<.011)q=-1}saldo=nv}
   else if(!fat&&saldo!==null&&q)saldo=Math.round((saldo+q*v.v)*100)/100;
-  if(!v.v||!/[a-zà-ú]/i.test(n))continue;o.push({l:i+1,d:comAno(dd,fim),v:v.v,q,n,fat,sec})}
- return o}
-function arquivo(ls,cod,hoje=new Date()){const fim=periodo(ls,hoje),k=codigos(cod),o=(tabela(ls,fim)||texto(ls,fim)).filter(x=>!FORA.test(sem(x.n))),marca=o.some(x=>x.q<0),out=[];
+  if(!v.v){at=null;continue}at={l:i+1,d:comAno(dd,fim),v:v.v,q,own:limpa([...pre,...ac.map(semDia),own].join(' ')),jun:ac.length>0,ex:[],fat,sec};o.push(at)}
+ solta(null);
+ /* texto que começa acima do valor é uma célula só, quebrada em linhas: junta tudo na ordem */
+ return o.map(({own,ex,jun,...x})=>{if(jun){own=limpa([own,...ex.map(semDia).filter(letras)].join(' '));ex=[]}const own1=own,a=letras(own1)?monta(own1,ex):ex.some(letras)?monta(ex[0],ex.slice(1)):null;return a&&{...x,n:limpa([own1,...ex.map(semDia)].join(' ')),base:own1,nome:a.n,mov:a.m}}).filter(Boolean)}
+function arquivo(ls,cod,hoje=new Date(),vaos=raiz.LEITOR.vaos){raiz.LEITOR.vaos=null;if(vaos?.length!==ls.length)vaos=null;const fim=periodo(ls,hoje),k=codigos(cod),o=(tabela(ls,fim)||texto(ls,fim,vaos)).filter(x=>!FORA.test(sem(x.nome))),marca=o.some(x=>x.q<0),out=[];
  for(const x of o){const y=sem(x.n);let t;
   if(x.fat){if(PAGF.test(y)&&(x.q<0||/recebido|efetuado|obrigado|pagto/.test(y)))continue;t=x.q<0||/estorno|devolu/.test(y)?'e':'d'}
   else if(x.q<0)t='d';else if(!x.q&&SAI.test(y)&&!ENT.test(y))t='d';else if(x.q>0||marca)t='e';else if(x.sec)t=x.sec>0?'e':'d';else t=ENT.test(y)?'e':'d';
   if(t==='d'&&!x.fat&&INV.test(y)&&!/resgate/.test(y))t='i';
-  const g=sugere(x.n,t,k);if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.n,x:1,...g})}
+  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,x:1,...g})}
  return out}
 
 /* FRASE falada ou escrita */
@@ -152,4 +182,4 @@ function frase(txt,cod,hoje=new Date()){const k=codigos(cod),out=[];let T=algar(
   if(!n&&/^abasteci/i.test(vb))n='combustível';
   const b={l:1,t,v,d:w.d,n:n?n[0].toUpperCase()+n.slice(1):'',...g};for(let i=0;i<nn;i++){let d=b.d;if(d&&i){const [A,M,D]=d.split('-').map(Number),u=new Date(A,M+i,0).getDate(),x=new Date(A,M-1+i,Math.min(D,u));d=certa(x.getFullYear(),x.getMonth()+1,x.getDate())}out.push({...b,d})}}
  return out}
-raiz.LEITOR={arquivo,frase,algar}})(typeof window==='undefined'?globalThis:window);
+raiz.LEITOR={arquivo,frase,algar,vaos:null}})(typeof window==='undefined'?globalThis:window);
