@@ -146,6 +146,14 @@ function arquivo(ls,cod,hoje=new Date(),vaos=raiz.LEITOR.vaos){raiz.LEITOR.vaos=
   let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,x:1,...g})}
  return out}
 
+/* BANCO: primeiro o nome do arquivo, depois o topo do documento (antes da primeira movimentação) e, por fim, endereço de site ou ouvidoria em qualquer parte. Nome de banco dentro de uma movimentação não vale: é de quem recebeu ou pagou */
+const BK=[['Nubank',/nubank|\bnu pagamentos|\bnu financeira/,/nubank\.com/,/^nu[_ -]\d/],['Itaú',/\bitau\b|itaucard|unibanco/,/itau\.com/],['Bradesco',/bradesco|bradescard/,/bradesco(cartoes)?\.com/],['Santander',/santander/,/santander\.com/],['Banco do Brasil',/banco do brasil|\bbb cartoes|ourocard/,/\bbb\.com\.br/,/^bb[_ -]/],['Caixa',/caixa economica|\bcaixa\b(?! eletronico)|cartoes caixa/,/caixa\.gov/],['Inter',/banco inter\b|\binter\b(?=.*(s\.?a|cartao|conta))|inter co\b/,/(bancointer|inter\.co)\b/,/\binter\b/],['C6 Bank',/\bc6\b/,/c6bank\.com/],['Mercado Pago',/mercado ?pago/,/mercadopago\.com/],['PicPay',/pic ?pay/,/picpay\.com/],['PagBank',/pag ?bank|pagseguro/,/(pagbank|pagseguro)\.(com|uol)/],['BTG Pactual',/\bbtg\b/,/btgpactual\.com/],['XP',/\bxp (investimentos|visa|cartao|banco)|banco xp\b/,/xpi?\.com\.br/,/\bxp\b/],['Sicoob',/sicoob/,/sicoob\.com/],['Sicredi',/sicredi/,/sicredi\.com/],['Banrisul',/banrisul/,/banrisul\.com/],['Safra',/\bsafra\b/,/safra\.com/],['Neon',/\bneon (pagamentos|cartao)|banco neon/,/neon\.com\.br/,/\bneon\b/],['Next',/\bbanco next\b|\bnext\b.*bradesco/,/next\.me/],['Pan',/banco pan\b/,/bancopan\.com/],['Original',/banco original/,/original\.com\.br/],['BMG',/\bbmg\b/,/bancobmg\.com/],['Will Bank',/will ?bank/,/willbank\.com/]];
+function banco(ls,nome=''){const f=sem(nome).replace(/\.\w+$/,'').replace(/_/g,' '),a=BK.filter(b=>b[1].test(f)||b[3]?.test(f)||b[3]?.test(sem(nome)));if(a.length===1)return a[0][0];
+ const t=ls.map(x=>sem(x));if(t.slice(0,3).some(x=>/^"?data"?,"?valor"?,"?identificador"?,"?descricao/.test(x)||/^"?date"?,"?title"?,"?amount/.test(x)))return 'Nubank';
+ let fim=ls.findIndex((x,i)=>{const s=x.trim();return dia(s)&&valores(s).length&&!FORA.test(t[i])});if(fim<0)fim=40;const topo=t.slice(0,Math.min(fim,60)).filter(x=>!/(pix|ted|doc|transf\w*) /.test(x));
+ const conta=r=>BK.map(b=>[b[0],r(b)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]),g=conta(b=>topo.filter(x=>b[1].test(x)||b[2].test(x)).length);if(g.length===1||g.length&&g[0][1]>g[1][1])return g[0][0];
+ const s=conta(b=>t.filter(x=>b[2].test(x)||b[1].test(x)&&/ouvidoria|\bsac\b|central de|s\.a|cnpj/.test(x)&&!valores(x).length&&!/agencia|conta:/.test(x)).length);return s.length===1||s.length&&s[0][1]>s[1][1]?s[0][0]:g[0]?.[0]||''}
+
 /* FRASE falada ou escrita */
 const NU={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900};
 /* números por extenso viram algarismos; "um" e "uma" sozinhos ficam como estão */
@@ -182,4 +190,4 @@ function frase(txt,cod,hoje=new Date()){const k=codigos(cod),out=[];let T=algar(
   if(!n&&/^abasteci/i.test(vb))n='combustível';
   const b={l:1,t,v,d:w.d,n:n?n[0].toUpperCase()+n.slice(1):'',...g};for(let i=0;i<nn;i++){let d=b.d;if(d&&i){const [A,M,D]=d.split('-').map(Number),u=new Date(A,M+i,0).getDate(),x=new Date(A,M-1+i,Math.min(D,u));d=certa(x.getFullYear(),x.getMonth()+1,x.getDate())}out.push({...b,d})}}
  return out}
-raiz.LEITOR={arquivo,frase,algar,vaos:null}})(typeof window==='undefined'?globalThis:window);
+raiz.LEITOR={arquivo,banco,frase,algar,vaos:null}})(typeof window==='undefined'?globalThis:window);
