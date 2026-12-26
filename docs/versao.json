@@ -1,7 +1,14 @@
 {
- "n": "1.20",
- "id": "fa951c3558c2",
+ "n": "1.21",
+ "id": "4b3d4a28f4cf",
  "versoes": [
+  {
+   "n": "1.21",
+   "novidades": [
+    "Correção: Pix do extrato não aparece mais como cartão de crédito",
+    "Coluna Forma de pagamento das planilhas agora é lida"
+   ]
+  },
   {
    "n": "1.20",
    "novidades": [
@@ -72,17 +79,11 @@
    "novidades": [
     "Lista do arquivo separada em entradas, saídas e forma de pagamento, com filtros e grupos que abrem e fecham"
    ]
-  },
-  {
-   "n": "1.9",
-   "novidades": [
-    "Excluir vários lançamentos de uma vez na Base de dados, com Desfazer"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "b9959d208358f464647a762df5cacddb026fd0ee8cfcfd060eaefe25da21ecb7",
+  "atualiza.js": "0bc654dfe1a3d1a9dcaa039aff1f0f1c8d8bc6a86053df96beab6028a370effe",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -94,8 +95,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "b1c33c16b70beac61bc3acb449406c13a4cadf3f4d1debb1ea7282b24302bcb8",
-  "leitor.js": "337a8a2f000268199e8998427753e131e7414e57d5dee7670c0a411e8d8ecbb1",
+  "index.html": "c6bbabf535546f37aba5addaa8168ac90ee5c05eea8f7d4c38b7db7b62e30494",
+  "leitor.js": "bc6d405427f58e2a418d4bb699f3fcdc63b52b9a069302e562909280e6a94b1b",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",

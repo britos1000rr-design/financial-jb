@@ -48,11 +48,15 @@ const RE=[[/emprestimo|credito pessoal|consignado/,'Empréstimos'],[/1a? ?parc.*
 const RI=[[/\bcdb\b|\brdb\b/,'CDB'],[/poupanca|\bpoup\b/,'Poupança'],[/tesouro/,'Tesouro Direto'],[/\bacoes\b|\bacao\b|\bb3\b|corretora/,'Ações']];
 const PG=[[/\bpix\b/,'Pix'],[/boleto|pagto? (de )?titulo|pag\w* titulo/,'Boleto'],[/deb(ito)?\.? ?(em )?(aut|conta)|conta em debito/,'Débito em conta'],[/(cartao|compra|no|visa|master) ?(de|no|em|com)? ?debito|\bdebito\b.*cartao|visa electron|maestro|compra deb/,'Cartão de Débito'],[/cartao de credito|no credito|cartao/,'Cartão de Crédito'],[/dinheiro|em especie/,'Dinheiro']];
 /* FORMA DE PAGAMENTO no arquivo. PF = escrita na linha; PD = só deduzida, para a pessoa conferir: no extrato da conta, "compra cartão" sem dizer qual sai na hora, como débito, e tarifa sai direto da conta */
-const PF=[[/\bpix\b|\bqr ?code\b|\bqrs\b/,'Pix'],[/\bdeb(ito)?\.? ?(em )?(autom?\w*|conta)\b|conta em debito/,'Débito em conta'],[/\bboleto|\b(pag\w*|pgto|liq\w*)\.? ?(de |do )?(tit(ulo)?s?|cobranca)\b|\b(pag\w*|pgto) (de )?contas? eletr/,'Boleto'],
+const PF=[[/\bpix\b.{0,20}\b(no|com|via|pelo)\b.{0,12}\bcred|\bpix parcelad/,'Cartão de Crédito'],[/\bpix\b|\bqr ?code\b|\bqrs\b/,'Pix'],[/\bdeb(ito)?\.? ?(em )?(autom?\w*|conta)\b|conta em debito/,'Débito em conta'],[/\bboleto|\b(pag\w*|pgto|liq\w*)\.? ?(de |do )?(tit(ulo)?s?|cobranca)\b|\b(pag\w*|pgto) (de )?contas? eletr/,'Boleto'],
  [/\b(cartao|compras?|no|visa|master(card)?|mc|elo)\b.{0,14}\bdeb(ito)?\b|\b(deb(ito)?|db)\b.{0,6}\b(cartao|visa|master(card)?|mc|elo)\b(?!.*\bcred)|visa electron|\bmaestro\b|\brshop\b|\bredeshop\b/,'Cartão de Débito'],
  [/\bcartao (de )?cred(ito)?\b|\bno credito\b|\bcompras?\b.{0,20}\bcred(ito)?\b|\bcred(ito)? (a )?vista\b|\bcompra parc|\bcartao virtual\b/,'Cartão de Crédito'],[/\bdinheiro\b|em especie|\bsaque\b/,'Dinheiro']];
-const PD=[[/\bcompras?\b.*\bcartao\b|\bcartao\b.*\bcompras?\b/,'Cartão de Débito'],[/\bcartao\b/,'Cartão de Crédito'],[/\btarifas?\b|^tar\b|\bcesta\b|\biof\b|\bdeb(ito)?\b/,'Débito em conta']];
-function forma(t,k,fat){if(fat)return {p:acha(k.p,'Cartão de Crédito'),pd:0};const x=sem(t).replace(/[*_]/g,' '),de=l=>acha(k.p,l.find(r=>r[0].test(x))?.[1]||'\0'),c=de(PF)||k.p.find(y=>palavra(x,y.n))?.c;return c?{p:c,pd:0}:{p:de(PD),pd:1}}
+const PD=[[/\bted\b|\bdoc\b|\btev\b|entre contas|mesma titularidade|mesmo titular/,''],[/\btransf|\benviad[oa]\b/,'Pix'],[/\bcompras?\b.*\bcartao\b|\bcartao\b.*\bcompras?\b/,'Cartão de Débito'],[/\bcartao\b/,'Cartão de Crédito'],[/\btarifas?\b|^tar\b|\bcesta\b|\biof\b|\bdeb(ito)?\b/,'Débito em conta']];
+/* nc: transferência, boleto, saque e tarifa não são pagos com cartão, mesmo que o histórico diga isso. Na fatura tudo é crédito, menos a linha que diz outra coisa; co = coluna da forma de pagamento da planilha */
+function forma(t,k,fat,co){if(co){const y=sem(co).trim(),f=forma(/^cred/.test(y)?'cartao de credito':/^deb(ito)?$/.test(y)?'cartao de debito':y,k);if(f.p)return {...f,pd:0}}
+ const nc=/\btransf|\bted\b|\bdoc\b|\btev\b|\benviad[oa]\b|\bsaque\b|\btarifa|\bboleto|\bpix\b/.test(sem(t))&&!/cartao|\bcred/.test(sem(t));if(fat){const f=forma(t,k),cr=acha(k.p,'Cartão de Crédito');return !f.pd&&f.p&&[acha(k.p,'Pix'),acha(k.p,'Cartão de Débito')].includes(f.p)?{p:f.p,pd:1}:{p:cr,pd:0}}const x=sem(t).replace(/[*_]/g,' '),de=l=>acha(k.p,l.find(r=>r[0].test(x))?.[1]||'\0'),c=de(PF)||k.p.find(y=>palavra(x,y.n))?.c;return c?{p:c,pd:0,nc}:{p:de(PD),pd:1,nc}}
+/* extrato de conta: tem linhas que uma fatura de cartão não tem. Pagar a fatura, ou ter limite de crédito, não transforma o extrato em fatura */
+const deConta=ls=>ls.some(s=>{const y=sem(s);return /\bpix\b.*\b(enviad|transf|qrs?\b)|\btransf\w*\b.*\b(enviad|pix\b)|\b(pix|transf\w*)\b.*\brecebid|\bted\b.*\b(enviad|recebid)|\bcompras?\b.{0,14}\bdeb(ito)?\b|\brshop\b|\bred ?e ?shop\b/.test(y)&&!/\bpix\b.*\bcred|pagamento.*recebid/.test(y)})||ls.filter(s=>/\bpix\b/.test(sem(s))&&!/\bcred|pagamento/.test(sem(s))&&valores(s).length).length>1,semMov=ls=>ls.filter(s=>!(dia(s.trim())&&valores(s).length));
 function codigos(t){const e=[],d=[],s=[],i=[],p=[];for(const l of String(t).split('\n')){const m=l.match(/^(([EDIP])\d+(?:\.\d+)?) [^:]*: (.+)$/);if(m)({E:e,D:/\./.test(m[1])?s:d,I:i,P:p})[m[2]].push({c:m[1],n:sem(m[3])})}return {e,d,s,i,p}}
 const acha=(l,n)=>l.find(x=>x.n===sem(n))?.c||'',palavra=(t,n)=>n.length>2&&new RegExp('(^|[^a-z0-9])'+n.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'([^a-z0-9]|$)').test(t);
 /* nome igual ao de uma premissa da pessoa vale mais que as palavras conhecidas; nomes repetidos em duas categorias, como Outros, não contam */
@@ -100,28 +104,28 @@ function monta(own,extra=[]){const e=extra.map(semDia).filter(letras),a=separa(o
 
 /* ARQUIVO */
 const partes=(s,sep)=>{if(sep==='|')return s.split(' | ').map(x=>x.trim());const o=[];let a='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){a+=c;i++}else q=!q}else if(c===sep&&!q){o.push(a.trim());a=''}else a+=c}o.push(a.trim());return o};
-const CAB=[['d',/^(data|date|dt)\b|data (da|do|de)? ?(compra|lanc|mov|transa)/],['t',/^(tipo|natureza|operacao|d\/c|c\/d|dc)\b/],['x',/saldo|balance/],['b',/debito|saida|\bdeb\b/],['r',/credito|entrada|\bcred\b/],['v',/valor|amount|quantia|montante/],['e',/estabelecimento|favorecido|beneficiario|destinat|\bnome\b|pagador|loja|contraparte/],['n',/descri|detalhe|title|titulo|memo|complemento|observa/],['h',/historico|lancamento|movimentac|transacao/]];
+const CAB=[['d',/^(data|date|dt)\b|data (da|do|de)? ?(compra|lanc|mov|transa)/],['g',/(forma|meio|metodo|modalidade|tipo) (de |do )?pag/],['t',/^(tipo|natureza|operacao|d\/c|c\/d|dc)\b/],['x',/saldo|balance/],['b',/debito|saida|\bdeb\b/],['r',/credito|entrada|\bcred\b/],['v',/valor|amount|quantia|montante/],['e',/estabelecimento|favorecido|beneficiario|destinat|\bnome\b|pagador|loja|contraparte/],['n',/descri|detalhe|title|titulo|memo|complemento|observa/],['h',/historico|lancamento|movimentac|transacao/]];
 const cabeca=p=>{const c={};p.forEach((x,i)=>{const y=sem(x);if(!y||y.length>40||/\d{3}/.test(y))return;const k=CAB.find(([,r])=>r.test(y))?.[0];if(k&&(c[k]===undefined))c[k]=i});return c.d!==undefined&&(c.v!==undefined||c.b!==undefined||c.r!==undefined)?c:null};
 /* número de uma célula: com vírgula, com ponto ou inteiro */
 function num(t){const s=String(t??'').trim(),m=s.match(/^\(?\s*([-+\u2212])?\s*(?:R\$)?\s*([-+\u2212])?\s*(\d[\d.,]*)\s*([-\u2212])?\s*([DC])?\s*\)?$/i);if(!m)return null;let v;const n=m[3];
  if(/^\d{1,3}(\.\d{3})+$/.test(n))v=+n.replace(/\./g,'');else if(/[.,]\d{1,2}$/.test(n))v=cent(n);else if(/^\d+$/.test(n))v=+n;else if(/^\d+\.\d+$/.test(n))v=Math.round(+n*100)/100;else if(/^\d{1,3}(,\d{3})+$/.test(n))v=+n.replace(/,/g,'');else return null;
  const neg=/^\(/.test(s)||/[-\u2212]/.test((m[1]||'')+(m[2]||'')+(m[4]||''))||/d/i.test(m[5]||'');return {v,q:neg?-1:/\+/.test((m[1]||'')+(m[2]||''))||/c/i.test(m[5]||'')?1:0}}
-function tabela(ls,fim){let sep='';for(const c of ['|',';','\t',',']){const n=ls.filter(s=>partes(s,c).length>2).length;if(n>=Math.max(1,ls.length*.4)&&(c!==','||ls.some(s=>cabeca(partes(s,c))))){sep=c;break}}if(!sep)return null;
+function tabela(ls,fim){const cc=deConta(ls);let sep='';for(const c of ['|',';','\t',',']){const n=ls.filter(s=>partes(s,c).length>2).length;if(n>=Math.max(1,ls.length*.4)&&(c!==','||ls.some(s=>cabeca(partes(s,c))))){sep=c;break}}if(!sep)return null;
  let c=null,fat=false,seq='';const o=[];
- for(let i=0;i<ls.length;i++){const p=partes(ls[i],sep),h=cabeca(p);if(h){c=h;const y=sem(ls[i]);fat=/\btitle\b.*\bamount\b|portador|parcela|cartao/.test(y)||/estabelecimento/.test(y)&&h.t===undefined&&!/pix/.test(sem(ls.join(' ')))||/fatura/.test(sem(ls.slice(0,i).join(' ')));continue}if(p.length<2)continue;
+ for(let i=0;i<ls.length;i++){const p=partes(ls[i],sep),h=cabeca(p);if(h){c=h;const y=sem(ls[i]);fat=!cc&&(/\btitle\b.*\bamount\b|portador|parcela|cartao/.test(y)||/estabelecimento/.test(y)&&h.t===undefined&&!/pix/.test(sem(ls.join(' ')))||/fatura/.test(sem(semMov(ls.slice(0,i)).join(' '))));continue}if(p.length<2)continue;
   let k=c;if(!k){const d=p.findIndex(x=>{const y=dia(x);return y&&y.f>=x.trim().length-9});if(d<0)continue;const v=p.map((x,j)=>j!==d&&!dia(x)&&num(x)?j:-1).filter(j=>j>=0);if(!v.length)continue;k={d,v:v.length>1&&v.at(-1)===p.length-1?v.at(-2):v[0],n:p.map((x,j)=>j===d||num(x)?-1:x.length).reduce((a,x,j,l)=>x>l[a]?j:a,0)}}
   const x=dia(p[k.d]||'');let v=null;if(k.v!==undefined&&(v=num(p[k.v]))){const t=sem(p[k.t]??'');if(!v.q&&/^(d|deb|debito|saida|despesa)\b/.test(t))v.q=-1;else if(!v.q&&/^(c|cred|credito|entrada|receita)\b/.test(t))v.q=1}
   else{const b=num(p[k.b]),r=num(p[k.r]);if(b?.v)v={v:b.v,q:-1};else if(r?.v)v={v:r.v,q:1}}
-  if(!x||!v||!v.v)continue;const tx=[k.e,k.n,k.h].filter(j=>j!==undefined&&letras(semDia(p[j]||''))).map(j=>limpa(p[j])),tp=k.t!==undefined&&letras(p[k.t]||'')?p[k.t]:'';if(!tx.length){const y=p.filter((y,j)=>![k.d,k.v,k.b,k.r,k.x,k.t].includes(j)&&letras(y)).join(' ');if(y)tx.push(y)}
+  if(!x||!v||!v.v)continue;const tx=[k.e,k.n,k.h].filter(j=>j!==undefined&&letras(semDia(p[j]||''))).map(j=>limpa(p[j])),tp=k.t!==undefined&&letras(p[k.t]||'')?p[k.t]:'';if(!tx.length){const y=p.filter((y,j)=>![k.d,k.v,k.b,k.r,k.x,k.t,k.g].includes(j)&&letras(y)).join(' ');if(y)tx.push(y)}
   if(!tx.length&&!tp)continue;const a=tx.length>1?{n:'',m:''}:monta(tx[0]||tp);if(tx.length>1){const u=separa(semDia(tx[0]));a.n=u.nome||tiraRot(semDia(tx[0]));a.m=[u.nome&&u.tipo,...tx.slice(1).map(semDia)].filter((y,j,l)=>y&&sem(y)!==sem(a.n)&&l.findIndex(z=>z&&sem(z)===sem(y))===j).join(' · ')}
   if(tp&&tx.length&&!sem(a.m+' '+a.n).includes(sem(tp)))a.m=[a.m,tp].filter(Boolean).join(' · ');const n=[...tx,tp].join(' ');
-  o.push({l:i+1,d:comAno(x,fim),v:v.v,q:v.q,n:limpa(n),nome:a.n,mov:a.m,fat})}
+  o.push({l:i+1,d:comAno(x,fim),v:v.v,q:v.q,n:limpa(n),nome:a.n,mov:a.m,fat,co:k.g!==undefined?p[k.g]:''})}
  return o.length?o:null}
 /* linhas que não fazem parte de nenhuma movimentação */
 const RUIDO=/pagina|\bsac\b|ouvidoria|0800|www\.|https?:|extrato|emitid|gerad[oa] em|\bagencia\b|\bcnpj\b|atendimento|central de|descricao|historico|lancamentos|\bvalor\b|movimentacoes|deficien|fatura|cliente/;
 const SEMANA=/^[\s,-]*(segunda|terca|quarta|quinta|sexta|sabado|domingo)(-feira)?[\s,]*$/;
 /* vaos[i] = espaço, no papel, entre a linha i e a de cima; sem ele (texto solto), a linha extra fica com a movimentação de cima */
-function texto(ls,fim,vaos){const topo=sem(ls.slice(0,60).join('\n')),fat=/fatura|pagamento minimo|limite de credito/.test(topo)&&!/extrato (de|da) conta|conta corrente/.test(topo);
+function texto(ls,fim,vaos){const topo=sem(ls.slice(0,60).join('\n')),fat=!deConta(ls)&&/fatura|pagamento minimo|limite de credito/.test(sem(semMov(ls.slice(0,60)).join('\n')))&&!/extrato (de|da) conta|conta corrente/.test(topo);
  const L=ls.map(t=>{const s=t.trim();let x=dia(s),r=x?s.slice(x.f).trim():s;const d2=x&&/^\d{1,2}\/\d{1,2}(?!\/?\d)\s+\S/.test(r)&&dia(r);if(d2)r=r.slice(d2.f).trim();
   if(!x){const m=s.match(/(?<!\d)(\d{1,2}\/\d{1,2}\/\d{4})(?!\d)/);if(m&&valores(s).length){x=dia(m[1]);r=s.replace(m[1],' ')}}
   const vs=valores(r),y=sem(r);return {s,x,r,y,vs,k:FORA.test(y)||/^(total|saldo)/.test(y)?'F':vs.length?'V':x&&(!letras(r)||SEMANA.test(y))?'d':!letras(r)?'':RUIDO.test(y)||s.length>90?'F':x?'D':'X'}});
@@ -151,7 +155,7 @@ function arquivo(ls,cod,hoje=new Date(),vaos=raiz.LEITOR.vaos){raiz.LEITOR.vaos=
   if(x.fat){if(PAGF.test(y)&&(x.q<0||/recebido|efetuado|obrigado|pagto/.test(y)))continue;t=x.q<0||/estorno|devolu/.test(y)?'e':'d'}
   else if(x.q<0)t='d';else if(!x.q&&SAI.test(y)&&!ENT.test(y))t='d';else if(x.q>0||marca)t='e';else if(x.sec)t=x.sec>0?'e':'d';else t=ENT.test(y)?'e':'d';
   if(t==='d'&&!x.fat&&INV.test(y)&&!/resgate/.test(y))t='i';
-  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?g:h;g=t==='d'?{...g,...forma([x.n,x.base||''].join(' '),k,x.fat)}:{...g,p:''};out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,tx:x.n,x:1,...g})}
+  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?g:h;g=t==='d'?{...g,...forma([x.n,x.base||''].join(' '),k,x.fat,x.co)}:{...g,p:''};out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,tx:x.n,x:1,...g})}
  return out}
 
 /* BANCO: primeiro o nome do arquivo, depois o topo do documento (antes da primeira movimentação) e, por fim, endereço de site ou ouvidoria em qualquer parte. Nome de banco dentro de uma movimentação não vale: é de quem recebeu ou pagou */
@@ -200,4 +204,4 @@ function frase(txt,cod,hoje=new Date()){const k=codigos(cod),out=[];let T=algar(
   if(!n&&/^abasteci/i.test(vb))n='combustível';
   const b={l:1,t,v,d:w.d,n:emp?'Empréstimo':n?n[0].toUpperCase()+n.slice(1):'',...g,...(emp?{np,vp:vs[1]?quantia(vs[1][0]):0}:{})};for(let i=0;i<nn;i++){let d=b.d;if(d&&i){const [A,M,D]=d.split('-').map(Number),u=new Date(A,M+i,0).getDate(),x=new Date(A,M-1+i,Math.min(D,u));d=certa(x.getFullYear(),x.getMonth()+1,x.getDate())}out.push({...b,d})}}
  return out}
-raiz.LEITOR={arquivo,banco,frase,algar,vaos:null}})(typeof window==='undefined'?globalThis:window);
+raiz.LEITOR={forma:(t,cod)=>forma(t,codigos(cod)),arquivo,banco,frase,algar,vaos:null}})(typeof window==='undefined'?globalThis:window);
