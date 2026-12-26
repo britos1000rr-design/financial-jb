@@ -1,4 +1,5 @@
 [
+ {"n":"1.5","novidades":["Alerta de lançamento repetido, com as opções Lançar, Excluir ou Sobrepor"]},
  {"n":"1.4","novidades":["Campo Banco nos lançamentos feitos à mão","Campo Banco ao editar um lançamento"]},
  {"n":"1.3","novidades":["Botão Apagar na lista do arquivo, com Desfazer","Nome do banco guardado em cada lançamento do extrato","Textos da lista em uma linha só"]},
  {"n":"1.2","novidades":["Aviso de versão nova ao abrir, com um botão para atualizar"]},
