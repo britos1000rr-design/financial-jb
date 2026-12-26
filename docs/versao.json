@@ -1,7 +1,13 @@
 {
- "n": "1.12",
- "id": "ac859e15d8f7",
+ "n": "1.13",
+ "id": "2b556876b151",
  "versoes": [
+  {
+   "n": "1.13",
+   "novidades": [
+    "Em Premissas de Entradas: Recebimento de outra conta titular"
+   ]
+  },
   {
    "n": "1.12",
    "novidades": [
@@ -71,18 +77,11 @@
    "novidades": [
     "Aviso de versão nova ao abrir, com um botão para atualizar"
    ]
-  },
-  {
-   "n": "1.1",
-   "novidades": [
-    "Lista do arquivo com o nome do estabelecimento",
-    "Tipo do lançamento com as palavras do arquivo"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "3963c9780eac40b3e887a6b271b3ce2cd00676ede6a6efcc30caf7e58f8ef4ec",
+  "atualiza.js": "d3ee4910bc0279e77be9cbfefaefe69fa2e8615ce259ee2be8bda107a9355814",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -94,8 +93,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "44c44993ef75f4fb7a379a4ffd6cb99b4ed2c295648617462703810637b2772f",
-  "leitor.js": "a19de166d9896deb18dec1835a4cec12dd6385770e5690ef7b169d7651face85",
+  "index.html": "126d8e2c205293c6b8871c4e1230507ee7249e384ca41e9a5cc4302cceb3a6d4",
+  "leitor.js": "fbfec9f9e4daaf7f7540c96ca560805fcba38a700b8a7e37f56141e9bccc24ba",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
