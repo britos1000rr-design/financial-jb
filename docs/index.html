@@ -539,7 +539,8 @@ const SUB={
  Pets:['Veterinário','Ração','Medicamentos','Vacinas','Brinquedos','Outros'],
  Lazer:['Custos de Viagens','Hotel','Passagem Aérea','Passagem Rodoviária','Passagem Ferroviária','Hobbies','Passeios','Outros'],
  Família:['Escola','Materiais Escolares','Esportes','Cursos','Outros'],
- Pessoais:['Roupas','Calçados','Acessórios','Estética','Apostas com jogos','Gastos com beleza','Outros']};
+ Pessoais:['Roupas','Calçados','Acessórios','Estética','Apostas com jogos','Gastos com beleza','Outros'],
+ 'Despesas Bancárias':['Tarifas','Mensalidades','Anuidade','Outros']};
 const NOTE={'Custos de Viagens':'Soma hotel e passagens em um só valor'};
 const BASE=[['entradas','Premissas de Entradas',['Salário','Bônus','Férias','1ª parcela 13°','2ª parcela 13°','Vendas','Renda Extra','Outros']],['despesas','Premissas de Despesas',Object.keys(SUB)],['sub','Subcategorias das Despesas'],['pagamento','Formas de Pagamento de Despesas',['Pix','Boleto','Débito em conta','Cartão de Crédito','Cartão de Débito','Dinheiro']],['investimentos','Premissas de Investimentos',['Poupança','CDB','Ações','Tesouro Direto']],['anos','Premissas de Ano',['2026','2027','2028','2029','2030']]];
 const Z=[50,60,70,85,100,115,130,150];
@@ -1851,7 +1852,7 @@ $('cs-f').onchange=async()=>{const f=$('cs-f').files[0];$('cs-f').value='';if(!f
 build();draw();
 /* aplica uma configuração guardada (do banco ou a última válida) */
 /* campo criado pela pessoa que depois virou original do aplicativo, como Cartão de Débito: fica só o original, com a mesma chave */
-const novos=l=>l.map(fix).filter(a=>a.g==='sub'||!BASE.find(x=>x[0]===a.g)[2].some(n=>key(a.g,n)===a.k));
+const novos=l=>l.map(fix).filter(a=>a.g==='sub'?!FIXED.some(f=>f.k===a.k):!BASE.find(x=>x[0]===a.g)[2].some(n=>key(a.g,n)===a.k));
 function apply0(v){const sig=()=>JSON.stringify([added,recl]),was=sig();off=new Set(v.off||[]);added=novos(v.added||[]);moves=(v.moves||[]).map(a=>({...a}));gone=(v.gone||[]).map(a=>({...a}));recl=(v.recl||(v.homes||[]).map(h=>({f:h.k,to:h.c}))).map(a=>({...a}));start=v.start?{...v.start,added:novos(v.start.added||[])}:null;if(sig()!==was)build()}
 (async()=>{let db=null,id=null;try{db=await window.claude?.use?.('db');const u=await window.claude?.use?.('user');id=await u?.id()}catch{}
  if(!db||!id){ready=true;say('Não foi possível abrir os dados guardados. Feche e abra o aplicativo.');tell('Não foi possível abrir os dados guardados. Feche e abra o aplicativo.',1);show1();draw();return}
