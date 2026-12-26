@@ -1,0 +1,46 @@
+{
+ "n": "1.2",
+ "id": "8bdb4c18fb78",
+ "versoes": [
+  {
+   "n": "1.2",
+   "novidades": [
+    "Aviso de versão nova ao abrir, com um botão para atualizar"
+   ]
+  },
+  {
+   "n": "1.1",
+   "novidades": [
+    "Lista do arquivo com o nome do estabelecimento",
+    "Tipo do lançamento com as palavras do arquivo"
+   ]
+  },
+  {
+   "n": "1.0",
+   "novidades": [
+    "Primeira versão"
+   ]
+  }
+ ],
+ "arquivos": {
+  "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
+  "atualiza.js": "0f078aebb7a54a5f2af8b4b9a189aa810f1ef8dbd970870d5d4bcc81dbd0d54a",
+  "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
+  "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
+  "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
+  "fontes/poppins-latin-ext-400.woff2": "6d6c9b1a40e74ac615319a46399bd40a74b95fd9f5a8c11238245ed6508ba83d",
+  "fontes/poppins-latin-ext-500.woff2": "a8b47555c159aa0085daa10a9f107475483cdb5ec0dfa044db938fbd1dbb475e",
+  "fontes/poppins-latin-ext-600.woff2": "64785768f0dc69ce49ce8ae676d8f05285a565086a97faba5df80b8013aca025",
+  "icone-180.png": "5d6f4222a1a118aa9ab51d78b3a8798392c14e913d0119795f0d9c20d5b5bb15",
+  "icone-192.png": "20cfac9cbd61e60a72d62c669cf64368531737bcc746647b16e6fdeda3e1372d",
+  "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
+  "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
+  "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
+  "index.html": "7543c110630872cc61bcff44ad5f6bf69c9f1573974a953f5caa032d70f6906e",
+  "leitor.js": "2d16f6ded7facf71ded640d2d8bd0bb51f948e8bdb2afbf0edab5a20c6bc5959",
+  "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
+  "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
+  "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
+  "manifest.webmanifest": "b5960d0a04ace975bc6fa59c9a8bb9e6e711a55187ddeb146d4bb752764bc3ad"
+ }
+}

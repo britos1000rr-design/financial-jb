@@ -29,8 +29,6 @@ window.APARELHO={tudo(){const d={};for(const [k,v] of mem){const x=copia(v);if(k
  /* troca tudo de uma vez: ou entra a cópia inteira, ou fica como estava. A senha deste aparelho continua a mesma */
  async troca(d){const n={...d},pin=mem.get(PRE+'config')?.pin;if(pin)n[PRE+'config']={...(n[PRE+'config']||{}),pin};else if(n[PRE+'config']){n[PRE+'config']={...n[PRE+'config']};delete n[PRE+'config'].pin}await grava(s=>{s.clear();for(const [k,v] of Object.entries(n))s.put(v,k)})},
  NOME};
-/* funciona sem internet e se atualiza sozinho: a versão nova entra na próxima vez que o aplicativo abrir */
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})});
 /* cor da faixa do relógio do iPhone */
 const faixa=()=>{const m=document.querySelector('meta[name=theme-color]'),h=document.getElementById('hi');if(m)m.content=h&&h.isConnected&&h.style.display!=='none'?'#03050f':document.documentElement.classList.contains('night')?'#0f1319':'#e9ebee'};
 new MutationObserver(faixa).observe(document.documentElement,{attributes:true,attributeFilter:['class']});addEventListener('DOMContentLoaded',()=>{faixa();new MutationObserver(faixa).observe(document.body,{childList:true})});
