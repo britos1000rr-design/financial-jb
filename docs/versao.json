@@ -1,7 +1,13 @@
 {
- "n": "1.18",
- "id": "317221c8824b",
+ "n": "1.19",
+ "id": "862245dac21b",
  "versoes": [
+  {
+   "n": "1.19",
+   "novidades": [
+    "Filtros na Base de dados: categoria, subcategoria, forma de pagamento e categoria de entrada, com o total do que foi encontrado"
+   ]
+  },
   {
    "n": "1.18",
    "novidades": [
@@ -71,18 +77,11 @@
    "novidades": [
     "Botão Enviar os verdes na lista do arquivo"
    ]
-  },
-  {
-   "n": "1.7",
-   "novidades": [
-    "Itens do arquivo classificados pelo histórico dos outros meses, em verde",
-    "Marcar vários lançamentos na Base de dados e informar o banco de uma vez"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "a139314adc5c0e0907f81c2e8d67f90faa3ed46cc614fd1053059be944e5d2c2",
+  "atualiza.js": "bab9c8e4910cb0c62583d553f4f57720805f3715aeced187fe6c152f150276ed",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -94,7 +93,7 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "7b3ec5803f73aece63ba560fb48bb91552cf53928c4ae9c47cf071fabffeec65",
+  "index.html": "263158356e75111bf67240c47746bdd022d884ddbe5855a410fee5d386bb7ef7",
   "leitor.js": "1cc1189aa5459806d456965c124792b710edb5cc5cd629025c20b1af55a4d78a",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",

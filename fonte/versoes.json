@@ -1,4 +1,5 @@
 [
+ {"n":"1.19","novidades":["Filtros na Base de dados: categoria, subcategoria, forma de pagamento e categoria de entrada, com o total do que foi encontrado"]},
  {"n":"1.18","novidades":["Cópia de segurança protegida por senha"]},
  {"n":"1.17","novidades":["Em Despesas Bancárias: Seguros"]},
  {"n":"1.16","novidades":["Empréstimo falado com as parcelas na mesma frase","Informar as parcelas de um empréstimo que já está na Base de dados","Total de juros e taxas do empréstimo"]},
