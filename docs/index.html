@@ -333,7 +333,7 @@ body.deita:not(.pd):not(.wait) #rel:not([hidden]){position:fixed;top:0;left:0;z-
 .pbar{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px;margin-top:12px;padding:10px 12px 10px 16px;border-radius:18px;background:var(--bar);color:#fff;box-shadow:0 8px 24px #0d162659;font-size:13.5px;line-height:1.35}.pbar[hidden]{display:none}.pbar b{display:block;font-size:14px;font-weight:600}.pbar button{min-height:42px;margin:0;padding:0 14px;border-radius:12px;background:#fff;color:#1e1e56;font-size:14px;font-weight:600;text-decoration:none}.pbar .x2{padding:0 8px;background:none;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:3px}.pbar button:focus-visible{outline-color:#fff}
 .pf0{margin-top:12px;font-size:13px;color:var(--soft)}.pf0 summary{min-height:32px;cursor:pointer}.pf0 li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}#lp .pf0 ul{gap:0}
 .lm button{position:relative}.lm button b{position:absolute;top:6px;right:8px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d3263a;color:#fff;font:600 11px/1 Poppins,system-ui,sans-serif}.lm button b[hidden]{display:none}
-#dlg .pn1{display:block;margin:8px 0 0;padding:0}.pn1 li span:first-child{min-width:0}.pn1 li span:last-child{flex:none}#pf-c{display:grid;gap:12px;margin:12px 0}#pf-c .f{display:grid}.pn1{max-height:112px;margin:8px 0 0;padding:0;overflow-y:auto;list-style:none;font-size:13px;color:var(--soft)}.pn1 li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.pn1 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn1 span:last-child{white-space:nowrap}
+#dlg .pn1{display:block;margin:8px 0 0;padding:0}.pn1 li span:first-child{min-width:0}.pn1 li span:last-child{flex:none}#pf-c,#ep{display:grid;gap:12px;margin:12px 0}#pf-c .f,#ep .f{display:grid}#ep-r:empty{display:none}#ep .f{position:relative}#ep .dt{width:100%;height:48px}#ep input[type=date]{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}.pn1{max-height:112px;margin:8px 0 0;padding:0;overflow-y:auto;list-style:none;font-size:13px;color:var(--soft)}.pn1 li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.pn1 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn1 span:last-child{white-space:nowrap}
 #atu{position:fixed;inset:0;box-sizing:border-box;width:min(100% - 40px,340px);max-width:none;max-height:calc(100% - 40px);margin:auto;padding:28px 24px 18px;overflow:auto;border:1px solid #ffffff33;border-radius:32px;background:linear-gradient(155deg,#4a45a0 0,#2a2870 40%,#1e1e56 75%,#3b3a92 100%);color:#fff;box-shadow:0 22px 50px #0009;text-align:center;font:400 15px/1.45 Poppins,system-ui,sans-serif}#atu::backdrop{background:#03050fcc}
 #atu img{display:block;width:76px;height:76px;margin:0 auto 14px;border-radius:18px;box-shadow:0 6px 18px #0006}#atu h2{margin:0;font-size:20px;font-weight:600;color:#fff}#atu h2:focus{outline:none}#atu p{margin:2px 0 0;color:#d9d9ee}#atu .m{font-size:13px}#atu .m:not(:empty){margin-top:12px}
 #atu ul{display:grid;gap:8px;margin:16px 0 0;padding:14px 16px 14px 32px;border-radius:16px;background:#ffffff14;list-style:disc;text-align:left;font-size:14px;color:#fff}#atu li{display:list-item;margin:0;padding:0;border:0}
@@ -542,9 +542,9 @@ const SUB={
  Lazer:['Custos de Viagens','Hotel','Passagem Aérea','Passagem Rodoviária','Passagem Ferroviária','Hobbies','Passeios','Outros'],
  Família:['Escola','Materiais Escolares','Esportes','Cursos','Outros'],
  Pessoais:['Roupas','Calçados','Acessórios','Estética','Apostas com jogos','Gastos com beleza','Transferência entre contas titular','Recebimento de outra conta titular','Outros'],
- 'Despesas Bancárias':['Tarifas','Mensalidades','Anuidade','Outros']};
+ 'Despesas Bancárias':['Tarifas','Mensalidades','Anuidade','Parcela de empréstimo','Outros']};
 const NOTE={'Custos de Viagens':'Soma hotel e passagens em um só valor'};
-const BASE=[['entradas','Premissas de Entradas',['Salário','Bônus','Férias','1ª parcela 13°','2ª parcela 13°','Vendas','Renda Extra','Recebimento de outra conta titular','Outros']],['despesas','Premissas de Despesas',Object.keys(SUB)],['sub','Subcategorias das Despesas'],['pagamento','Formas de Pagamento de Despesas',['Pix','Boleto','Débito em conta','Cartão de Crédito','Cartão de Débito','Dinheiro']],['investimentos','Premissas de Investimentos',['Poupança','CDB','Ações','Tesouro Direto']],['anos','Premissas de Ano',['2026','2027','2028','2029','2030']]];
+const BASE=[['entradas','Premissas de Entradas',['Salário','Bônus','Férias','1ª parcela 13°','2ª parcela 13°','Vendas','Renda Extra','Empréstimo','Recebimento de outra conta titular','Outros']],['despesas','Premissas de Despesas',Object.keys(SUB)],['sub','Subcategorias das Despesas'],['pagamento','Formas de Pagamento de Despesas',['Pix','Boleto','Débito em conta','Cartão de Crédito','Cartão de Débito','Dinheiro']],['investimentos','Premissas de Investimentos',['Poupança','CDB','Ações','Tesouro Direto']],['anos','Premissas de Ano',['2026','2027','2028','2029','2030']]];
 const Z=[50,60,70,85,100,115,130,150];
 /* nome e foto na caixa azul do topo. Sem foto, fica o ícone */
 const ICON=$('uf').innerHTML;
@@ -1397,6 +1397,33 @@ $('lq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||l
 const limpo=v=>({tipo:v.tipo,data:v.data,valor:v.valor,item:v.item,...(v.tipo==='despesa'&&v.sub?{sub:v.sub}:{}),...(v.tipo==='despesa'&&v.pag?{pag:v.pag}:{}),...(v.desc?{desc:v.desc}:{}),...(v.serie?{serie:v.serie}:{}),...(v.banco&&pjunto(v.banco)?{banco:pjunto(v.banco).slice(0,40)}:{}),via:v.via||'item'});
 const valida=x=>x&&LG[x.tipo]&&/^\d{4}-\d\d-\d\d$/.test(x.data)&&Number.isInteger(x.valor)&&x.valor>0&&typeof x.item==='string';
 function trocou(){lanc=[...lmapa.values()];resumo();if(!$('bd').hidden&&!bedit)base();if(!lgrava&&!pabre&&!$('lan').hidden)lista()}
+/* EMPRÉSTIMO: entrada lançada com essa categoria abre a caixa das parcelas, que viram despesas, uma por mês. O extrato só mostra o dinheiro que entrou: quantidade, valor e vencimento são da pessoa.
+   As parcelas ficam ligadas ao empréstimo pela série emp-<código da entrada>; quem já tem parcelas não é perguntado de novo */
+const PARC='sub/despesas-bancarias/parcela-de-emprestimo',ehEmp=x=>x?.tipo==='entrada'&&/^emprestimo/.test(slug(every('entradas').find(i=>i.k===x.item)?.n||'')),parcDe=id=>[...lmapa.values()].filter(x=>x.serie==='emp-'+id).length;
+const pnp=n=>n===1?'1 parcela':n+' parcelas';
+/* a caixa: devolve o que foi preenchido, ou null se a pessoa deixou para depois */
+function pedeParc(x,v){return new Promise(ok=>{let fim=null;cross=true;const nome=[x.desc,x.banco].filter(Boolean).join(' · '),fora=off.has(PARC)||off.has('despesas/'+cat(PARC));
+ const le=()=>{v.n=+$('ep-n').value||0;v.valor=+digits($('ep-v').value);v.data=$('ep-d').value;v.pag=$('ep-p').value};
+ show('Parcelas do empréstimo',`<p>Você recebeu <b>R$\u00a0${reais(x.valor)}</b> em ${br(x.data)}${nome?` (${esc(nome)})`:''}. Informe as parcelas, como estão no contrato: elas entram como despesas, uma por mês.</p><div id="ep"><label class="f"><span>Quantidade de parcelas</span><input id="ep-n" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ex.: 12" value="${v.n||''}"></label><label class="f"><span>Valor de cada parcela</span><span class="lv"><i>R$</i><input id="ep-v" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${v.valor?reais(v.valor):''}"></span></label><div class="f"><span>Vencimento da primeira parcela</span>${pick('ep-d',v.data)}</div><label class="f"><span>Forma de pagamento (opcional)</span><select id="ep-p"><option value="">Não informar</option>${usados('pagamento').map(p=>`<option value="${esc(p.k)}"${p.k===v.pag?' selected':''}>${esc(p.n)}</option>`).join('')}</select></label></div><p id="ep-r" role="status"></p>${fora?'<p class="tip">Parcela de empréstimo está desmarcada nas Configurações do Relatório: as parcelas ficam na base, mas fora dos relatórios.</p>':''}`,'Agora não','Lançar parcelas',()=>{le();
+  if(v.n<1||v.n>420)return bad('Informe a quantidade de parcelas, de 1 a 420.');if(!v.valor)return bad('Informe o valor de cada parcela.');if(!v.data)return bad('Escolha o vencimento da primeira parcela.');if(v.data<x.data)return bad(`O primeiro vencimento não pode ser antes de ${br(x.data)}, dia em que o dinheiro entrou.`);
+  const an=anos(),fa=[...new Set(Array.from({length:v.n},(_,i)=>+maisMes(v.data,i).slice(0,4)))].filter(a=>!an.includes(a));if(fa.length)return bad(`${fa.length===1?`O ano ${fa[0]} não está marcado`:`Os anos ${fa.slice(0,-1).join(', ')} e ${fa.at(-1)} não estão marcados`} em Premissas de Ano. Toque em Agora não, crie ou marque ${fa.length===1?'o ano':'os anos'} e volte pela Base de dados: Editar, no empréstimo, e Informar parcelas.`);
+  fim=v;$('dlg').close()},()=>$('dlg').close());
+ const f=$('ep'),soma=()=>{$('err').hidden=true;le();const t=v.n*v.valor,d=t-x.valor;$('ep-r').innerHTML=!t?'':`${v.data?`De ${br(v.data)} a ${br(maisMes(v.data,Math.min(v.n,420)-1))}. `:''}Total a pagar: <b>R$\u00a0${reais(t)}</b>${d>0?`, R$\u00a0${reais(d)} a mais que o recebido (juros e taxas).`:d<0?`. É R$\u00a0${reais(-d)} a menos que o recebido: confira.`:', igual ao recebido.'}`};
+ f.oninput=e=>{if(e.target.id==='ep-n')e.target.value=digits(e.target.value);if(e.target.id==='ep-v'){const n=+digits(e.target.value).slice(0,11);e.target.value=n?reais(n):''}soma()};soma();if(v.er)bad(v.er);v.er='';
+ /* o aviso de fechamento da caixa anterior pode chegar com esta já aberta: não conta */
+ const fe=()=>{if($('dlg').open)return;$('dlg').removeEventListener('close',fe);ok(fim)};$('dlg').addEventListener('close',fe)})}
+/* grava todas as parcelas ou nenhuma. Devolve [{id,o}] (o = o que havia no lugar, se sobrepôs) ou null para voltar à caixa */
+async function lancaParc(id,x,v){if(!lcol||lgrava){v.er='Não foi possível lançar as parcelas. Tente de novo.';return null}
+ const l=Array.from({length:v.n},(_,i)=>({tipo:'despesa',data:maisMes(v.data,i),valor:v.valor,item:'despesas/'+cat(PARC),sub:PARC,pag:v.pag,banco:x.banco||'',desc:`Empréstimo ${i+1}/${v.n}${x.desc&&!/^empr[eé]stimo$/i.test(x.desc)?' · '+x.desc:''}`.slice(0,80),serie:'emp-'+id})),du=pares(l),dec=du.size?await duvida(du):new Map();if(!dec)return null;
+ lgrava=true;const em=Date.now(),ok=[];let ruim=0;const fila=l.map((p,i)=>({p,i,d:dec.get(p)})).filter(f=>f.d?.faz!=='exc');
+ for(let i=0;i<fila.length;i+=8)await Promise.all(fila.slice(i,i+8).map(async({p,i:j,d})=>{const o=d?.faz==='sob'&&lmapa.get(d.id),n={...limpo(p),em:em+j},z=o?sobre(o,n):n,k=o?d.id:`${em+j}-${Math.random().toString(36).slice(2,8)}`;try{await lcol.doc(k).set(z);lmapa.set(k,z);ok.push({id:k,o:o||null})}catch{ruim++}}));
+ if(ruim){await tiraParc(ok);v.er='As parcelas não foram salvas. Tente de novo.'}lgrava=false;trocou();return ruim?null:ok}
+/* tira parcelas da base, ou devolve o que elas sobrepuseram; devolve as que não conseguiu */
+async function tiraParc(l){const ru=[];await Promise.all(l.map(async f=>{try{if(f.o){await lcol.doc(f.id).set(f.o);lmapa.set(f.id,f.o)}else{await lcol.doc(f.id).delete();lmapa.delete(f.id)}}catch{ru.push(f)}}));return ru}
+async function emprestimos(l){const feitas=[];for(const {id,np,vp} of l){const x=lmapa.get(id);if(!ehEmp(x)||parcDe(id))continue;let v={n:np||0,valor:vp||0,data:maisMes(x.data,1),pag:''};
+  for(;;){if(!await pedeParc(x,v))break;const r=await lancaParc(id,x,v);if(r){feitas.push(...r);break}}}return feitas}
+/* lista do arquivo: o Desfazer da barra leva as parcelas junto */
+async function posEmp(l){const r=await emprestimos(l.filter(v=>!v.ex).map(v=>({id:v.so?.id||v.id})));if(r.length&&pult?.l.length){pult.emp=r;pult.t+=` ${pnp(r.length)} na base.`}lista()}
 const falha=t=>{if(t)feito1('');$('l-er').textContent=t;$('l-er').hidden=!t};
 async function gravar(l,lista){if(lgrava||!l.length)return;if(!lcol)return falha('Os dados ainda não abriram. Feche e abra o aplicativo.');
  falha('');const du=pares(l),dec=du.size?await duvida(du):new Map();if(!dec||lgrava)return;const exc=l.filter(v=>dec.get(v)?.faz==='exc');
@@ -1409,11 +1436,12 @@ async function gravar(l,lista){if(lgrava||!l.length)return;if(!lcol)return falha
  if(lista){const s=new Set([...exc,...feitos1.map(f=>f.v)]);lrev=lrev.filter(v=>!s.has(v));labre=-1;conferir()}
  if(ruim)falha(`${ruim===1?'1 lançamento não foi salvo':`${ruim} lançamentos não foram salvos`}. Tente de novo.`);
  if(feitos1.length||exc.length&&!ruim){ldesf=feitos1.map(f=>f.id);lsob=new Map(feitos1.filter(f=>f.o).map(f=>[f.id,f.o]));const u=feitos1[0]?.x;feito1(!u?`${exc.length===1?'Lançamento excluído':`${exc.length} lançamentos excluídos`}. A base não mudou.`:lsob.size||exc.length?feitoT(feitos1.length-lsob.size,lsob.size,exc.length):feitos1.length===1?`Lançado: ${LG[u.tipo].n} de R$ ${reais(u.valor)}, ${full1(u.sub||u.item)}.`:`${feitos1.length} lançamentos salvos na base.`,!u);
-  if(!lista){lnovo={...vazio(l[0].tipo)};$('ln-s').checked=false;campos($('ln'),lnovo,repete);repete()}}}
+  if(!lista){lnovo={...vazio(l[0].tipo)};$('ln-s').checked=false;campos($('ln'),lnovo,repete);repete()}
+  const pe=await emprestimos(feitos1.map(f=>({id:f.id,np:f.v.np,vp:f.v.vp})));if(pe.length){ldesf.push(...pe.map(f=>f.id));for(const f of pe)if(f.o)lsob.set(f.id,f.o);feito1(`${$('lok').firstChild.textContent} ${pnp(pe.length)} na base.`)}}}
 function feito1(t,sem){$('lok').hidden=!t;$('lok').firstChild.textContent=t;$('lok').lastChild.hidden=!!sem}
 $('lok').lastChild.onclick=async()=>{const l=ldesf;ldesf=[];if(!l.length)return;$('lok').lastChild.hidden=true;let ruim=[];await Promise.all(l.map(async id=>{try{const o=lsob.get(id);if(o){await lcol.doc(id).set(o);lmapa.set(id,o)}else{await lcol.doc(id).delete();lmapa.delete(id)}}catch{ruim.push(id)}}));trocou();
  if(ruim.length){ldesf=ruim;feito1('Não foi possível desfazer tudo. Tente de novo.')}else feito1(l.length===1?'Lançamento desfeito.':`${l.length} lançamentos desfeitos.`,1)};
-$('ln-ok').onclick=()=>{const e=erro1(lnovo,1);if(e)return falha(e);if(!$('ln-s').checked)return gravar([lnovo]);
+$('ln-ok').onclick=()=>{const e=erro1(lnovo,1);if(e)return falha(e);if(!$('ln-s').checked)return gravar([lnovo]);if(ehEmp(lnovo))return falha('Empréstimo entra uma vez só. Desligue Repetir todo mês: as parcelas são pedidas em seguida.');
  const serie=Date.now()+'-'+Math.random().toString(36).slice(2,8),l=Array.from({length:+$('ln-n').value},(_,i)=>({...lnovo,serie,data:maisMes(lnovo.data,i)})),f=l.map(foraAno).find(Boolean);
  if(f)return falha(f+' Diminua a quantidade de meses ou marque o ano nas premissas.');gravar(l)};
 /* leitura da base em tempo real; blocos antigos além dos 1000 mais novos vêm em seguida */
@@ -1465,7 +1493,7 @@ function lista(){if(pfil&&!pend().some(v=>v.tipo===pfil))pfil='';const l=pend(),
 /* barra que acompanha a rolagem: o que está marcado ou, depois de enviar, o desfazer */
 function pbarra(){const l=pend().filter(v=>pmar.has(v.id)),b=$('lp-b'),t=$('lp-t'),n=pvis().length;b.hidden=!l.length&&!pult;for(const c of document.querySelectorAll('[data-gm]')){const q=[...c.closest('.gpz').querySelectorAll('[data-pm]')],m=q.filter(x=>x.checked).length;c.checked=!!m&&m===q.length;c.indeterminate=!!m&&m<q.length}const x=document.querySelector('.ap');if(x)x.classList.toggle('sem',!l.length);if(t){t.checked=!!l.length&&l.length===n;t.indeterminate=!!l.length&&l.length<n}
  if(l.length){const s=psoma(l);b.innerHTML=`<span role="status"><b>${l.length===1?'1 marcado':l.length+' marcados'}</b>${s<0?'\u2212 ':''}R$ ${reais(Math.abs(s))}</span><button type="button" class="x2" data-px>Apagar</button><button type="button" class="x2" data-pg1>Categoria</button><button type="button" data-pv>Enviar</button>`}
- else if(pult)b.innerHTML=`<span role="status">${esc(pult.t)}</span>${pult.l.length?'<button type="button" class="x2" data-pd>Desfazer</button>':''}`}
+ else if(pult)b.innerHTML=`<span role="status">${esc(pult.t)}</span>${pult.l.length||pult.emp?.length?'<button type="button" class="x2" data-pd>Desfazer</button>':''}`}
 $('lp').addEventListener('change',e=>{const k=e.target.dataset.pm;const gm=e.target.dataset.gm;if(gm!==undefined){for(const i of e.target.closest('.gpz').querySelectorAll('[data-pm]')){i.checked=e.target.checked;i.checked?pmar.add(i.dataset.pm):pmar.delete(i.dataset.pm);i.closest('.lr').classList.toggle('on',i.checked)}}
  else if(e.target.id==='lp-t'){for(const v of pvis())e.target.checked?pmar.add(v.id):pmar.delete(v.id);for(const i of document.querySelectorAll('[data-pm]')){i.checked=e.target.checked;i.closest('.lr').classList.toggle('on',i.checked)}}
  else if(k){e.target.checked?pmar.add(k):pmar.delete(k);e.target.closest('.lr').classList.toggle('on',e.target.checked)}else return;pult=null;pbarra()});
@@ -1498,7 +1526,7 @@ const pfecha=()=>{const a=lpen.find(v=>v.id===pabre);if(a){pabre='';a.nov=true;p
 async function pmanda(tudo){pfecha();const l=tudo.filter(ppronto),f=tudo.length-l.length;if(!l.length){const v=tudo.find(v=>!pruim(v));if(v)return classifica(tudo);cross=true;return show('Falta corrigir',`<p>${esc(pruim(tudo[0]))}</p>`,'','Ok',()=>$('dlg').close())}
  /* os incompletos são desmarcados, para o Desfazer dos enviados ficar à vista */
  const inc=tudo.filter(v=>!l.includes(v)),qf=[...new Set(inc.flatMap(v=>[pfal(v),!v.data&&'data',!v.valor&&'valor',v.data&&foraAno(v)&&'ano marcado nas premissas']).filter(Boolean))];for(const v of inc)pmar.delete(v.id);
- $('lp-b').innerHTML='<span role="status">Enviando…</span>';const er=await pmandaD(l);if(er===null)return pbarra();if(!er&&!f)return;
+ $('lp-b').innerHTML='<span role="status">Enviando…</span>';const er=await pmandaD(l);if(er===null)return pbarra();await posEmp(l);if(!er&&!f)return;
  cross=true;show(er?'Nem tudo foi enviado':'Faltam alguns itens',`${er?`<p>${esc(er)}</p>`:''}${f?`<p>${l.length&&!er&&pult?pult.t+' ':''}${pn(f)} ${f===1?'ficou':'ficaram'} na lista porque falta ${qf.length>1?qf.slice(0,-1).join(', ')+' ou '+qf.at(-1):qf[0]}.</p>`:''}`,'','Ok',()=>$('dlg').close())}
 /* trocar a categoria de um ou de todos os marcados, e enviar junto se quiser. Entradas e saídas têm categorias diferentes: juntas, a pessoa escolhe por qual começar */
 function classifica(l){pfecha();cross=true;
@@ -1514,9 +1542,9 @@ function classifica(l){pfecha();cross=true;
  show(l.length===1?'Categoria do item':`Categoria de ${pn(l.length)}`,`<ul class="pn1">${l.map(v=>`<li><span>${esc(v.desc||'Sem descrição')}</span><span>R$ ${reais(v.valor)}</span></li>`).join('')}</ul>${fora?`<p>${pn(fora)} sem data ou valor só ${fora===1?'pode ser enviado':'podem ser enviados'} depois de corrigir.</p>`:''}<div id="pf-c"></div>`,'Só trocar','Enviar',async()=>{
   if(lgrava)return;const e=falta();if(e)return bad(e);const vai=l.filter(v=>!pruim(v));if(!vai.length)return bad(pruim(l[0]));passa();pguarda(l.filter(pruim));
   /* há repetidos: a pergunta entra no lugar desta caixa */
-  if(pares(vai).size||new Set(vai.map(v=>v.id.split('-')[0])).size>1){$('dlg').close();lista();const er=await pmandaD(vai);pguarda(vai.filter(v=>lpen.includes(v)));pbarra();if(er){cross=true;show('Nem tudo foi enviado',`<p>${esc(er)}</p>`,'','Ok',()=>$('dlg').close())}return}
+  if(pares(vai).size||new Set(vai.map(v=>v.id.split('-')[0])).size>1){$('dlg').close();lista();const er=await pmandaD(vai);pguarda(vai.filter(v=>lpen.includes(v)));pbarra();if(er!==null)await posEmp(vai);if(er){cross=true;show('Nem tudo foi enviado',`<p>${esc(er)}</p>`,'','Ok',()=>$('dlg').close())}return}
   $('yes').disabled=$('no').disabled=true;$('x').hidden=true;$('yes').textContent='Enviando…';
-  const er=await penvia(vai);if(!$('dlg').open)return;$('yes').disabled=$('no').disabled=false;$('x').hidden=false;$('yes').textContent='Enviar';if(er){l=l.filter(v=>lpen.includes(v));bad(er)}else $('dlg').close()},
+  const er=await penvia(vai);if(!$('dlg').open)return;$('yes').disabled=$('no').disabled=false;$('x').hidden=false;$('yes').textContent='Enviar';if(er){l=l.filter(v=>lpen.includes(v));bad(er)}else{$('dlg').close();posEmp(vai)}},
   ()=>{if(lgrava)return;const e=falta();if(e)return bad(e);passa();$('dlg').close();lista();pguarda(l)});
  des();$('pf-c').onchange=e=>{const k=e.target.dataset.k;if(!k)return;c[k]=e.target.value;if(k==='pag')pagm=true;$('err').hidden=true;if(k==='item'){c.sub='';const p=usadas(c.item);if(c.item.startsWith('despesas/')&&p.length===1)c.sub=p[0].k;des();$('pf-item').focus({preventScroll:true})}};
  $('pf-item').focus({preventScroll:true})}
@@ -1529,8 +1557,8 @@ async function penvia(l,dec=new Map(),ant){if(!lcol)return 'Os dados ainda não 
  if(ok.length){if(ant)ok.unshift(...ant.l);const nx=ok.filter(v=>v.ex).length,ns=ok.filter(v=>v.so).length,v=ok[0],igual=ok.every(o=>o.item===v.item&&(o.sub||'')===(v.sub||''));pult={l:ok,t:nx||ns?feitoT(ok.length-nx-ns,ns,nx):`${pn(ok.length)} ${ok.length===1?'enviado':'enviados'} para ${!igual?'a base':psub(v)?`${full1(v.item)}: ${psub(v).n}`:full1(v.item)}.`};trocou()}lista();
  const r=l.length-s.size;return r?`${pn(r)} não ${r===1?'foi enviado':'foram enviados'} e ${r===1?'continua':'continuam'} na lista. Tente de novo.`:''}
 /* desfazer: sai da base e volta para o mesmo lugar da lista */
-async function pvolta(){const l=pult.l;if(pult.ap){for(const v of l){pfora.delete(v.id);v.nov=true}lpen.push(...l);lpen.sort((a,b)=>a.o-b.o);pult={l:[],t:`${pn(l.length)} de volta na lista.`};lista();return pguarda(l)}pult={l:[],t:'Desfazendo…'};pbarra();lgrava=true;const ok=[],ru=[];await Promise.all(l.map(async v=>{try{if(v.so){await lcol.doc(v.so.id).set(v.so.o);lmapa.set(v.so.id,v.so.o)}else if(!v.ex){await lcol.doc(v.id).delete();lmapa.delete(v.id)}pfora.delete(v.id);v.nov=true;ok.push(v)}catch{ru.push(v)}}));lgrava=false;
- lpen.push(...ok);lpen.sort((a,b)=>a.o-b.o);pult=ru.length?{l:ru,t:'Não foi possível desfazer tudo. Tente de novo.'}:{l:[],t:`${pn(ok.length)} de volta na lista.`};trocou();lista();pguarda(ok)}
+async function pvolta(){const l=pult.l,ep=pult.emp||[];if(pult.ap){for(const v of l){pfora.delete(v.id);v.nov=true}lpen.push(...l);lpen.sort((a,b)=>a.o-b.o);pult={l:[],t:`${pn(l.length)} de volta na lista.`};lista();return pguarda(l)}pult={l:[],t:'Desfazendo…'};pbarra();lgrava=true;const ok=[],ru=[];await Promise.all(l.map(async v=>{try{if(v.so){await lcol.doc(v.so.id).set(v.so.o);lmapa.set(v.so.id,v.so.o)}else if(!v.ex){await lcol.doc(v.id).delete();lmapa.delete(v.id)}pfora.delete(v.id);v.nov=true;ok.push(v)}catch{ru.push(v)}}));const re=await tiraParc(ep);lgrava=false;
+ lpen.push(...ok);lpen.sort((a,b)=>a.o-b.o);pult=ru.length||re.length?{l:ru,emp:re,t:'Não foi possível desfazer tudo. Tente de novo.'}:{l:[],t:`${pn(ok.length)} de volta na lista.`};trocou();lista();pguarda(ok)}
 /* descrição igual à do arquivo: a própria linha, sem a data e sem os valores. Se a linha não servir (vários itens nela, ou valor não achado), fica a lida */
 const pjunto=t=>String(t).replace(/[\s|]+/g,' ').trim(),PDATA=/\b\d{4}-\d\d-\d\d\b|\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?(?![\d,])/g,PVAL=/[-+\u2212]?\s?(?:R\$\s?)?[-+\u2212]?\d[\d.]*[.,]\d{1,2}(?!\d)\s?(?:[DC-](?![\wÀ-ú]))?/g;
 const pdesc=(n,s)=>(pjunto(String(s||'').replace(PDATA,' ').replace(PVAL,' ')).replace(/^[;,\s-]+|[;,\s-]+$/g,'').replace(/\s*;\s*/g,' ').trim()||pjunto(n)).slice(0,120);
@@ -1570,6 +1598,7 @@ function receber(r,c,linhas,via){const T={e:'entrada',d:'despesa',i:'investiment
   if(/^\d{4}-\d\d-\d\d$/.test(o.d)&&isoD(day(o.d))===o.d)v.data=o.d;
   const it=k(o.c);if(it.startsWith(LG[tipo].g+'/'))v.item=it;
   if(tipo==='despesa'){const s=k(o.s),pg=k(o.p);if(s.startsWith('sub/')){const de=usados('despesas').find(x=>usadas(x.k).some(f=>f.k===s));if(de&&(!v.item||v.item===de.k)){v.sub=s;v.item=de.k}}if(pg.startsWith('pagamento/'))v.pag=pg}
+  if(+o.np>0)v.np=Math.round(+o.np);if(+o.vp>0)v.vp=Math.round(+o.vp*100);
   if(!v.valor&&!v.data&&!v.item)continue;
   if(linhas&&v.valor){const s=linhas[+o.l-1]||'';v.duv=!(s.match(/\d[\d.,]*/g)||[]).some(n=>centavos(n.replace(/[.,]+$/,''))===v.valor)}
   const e=erro1(v);v.pend=!!e||!!v.duv;v.rep=avRep(v,pares([v]).get(v));v.on=!e&&!v.duv;l.push(v)}
@@ -1634,8 +1663,8 @@ const semAc=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 /* nome atual do item, já com as mudanças de classificação; campo que não existe mais vira Sem categoria */
 const bitem=x=>{const g=grupo(x);return g.item&&every(LG[x.tipo].g).some(i=>i.k===g.item)?g.item:''},bpag=x=>{const k=x.pag?grupo(x).fim(x.pag):'';return every('pagamento').some(i=>i.k===k)?k:''},bsub=x=>x.sub&&allSubs().some(f=>f.k===x.sub)?x.sub:'';
 const bnome=x=>{const i=bitem(x),s=bsub(x),n=i?full1(i):'Sem categoria';return s?`${n}: ${allSubs().find(f=>f.k===s).n}`:n};
-const blinha=x=>[LG[x.tipo].n,x.desc?bnome(x):'',bpag(x)?full1(bpag(x)):'',br(x.data),x.banco||'',x.serie?'todo mês':''].filter(Boolean).join(' · ');
-const bform=id=>bedit===id?`<div class="lf" id="bf"></div><p class="le" id="be" role="alert" hidden></p><div class="l2"><button type="button" class="lse bx" id="bx">Excluir</button><button type="button" class="lgo" id="bs">Salvar</button></div>`:'';
+const blinha=x=>[LG[x.tipo].n,x.desc?bnome(x):'',bpag(x)?full1(bpag(x)):'',br(x.data),x.banco||'',x.serie&&!x.serie.startsWith('emp-')?'todo mês':''].filter(Boolean).join(' · ');
+const bform=id=>bedit===id?`${ehEmp(lmapa.get(id))?(n=>n?`<p class="tip">${pnp(n)} deste empréstimo na base.</p>`:'<button type="button" class="lse" id="bemp">Informar parcelas</button>')(parcDe(id)):''}<div class="lf" id="bf"></div><p class="le" id="be" role="alert" hidden></p><div class="l2"><button type="button" class="lse bx" id="bx">Excluir</button><button type="button" class="lgo" id="bs">Salvar</button></div>`:'';
 const bcampos=()=>{if(bedit&&$('bf'))campos($('bf'),bv,()=>{$('be').hidden=true});else bedit=null};
 /* o mesmo editor serve à Base de dados e à tela de detalhes: redesenha a que estiver aberta */
 const base=()=>$('de').hidden?baseLista():detalhe();
@@ -1672,7 +1701,7 @@ const bfalha=t=>{const e=$('be')||$('b-er');e.textContent=t;e.hidden=!t};
 /* série: a mudança vale só para este ou também para os próximos */
 const seguintes=(id,x)=>[...lmapa].filter(([k,y])=>k===id||x.serie&&y.serie===x.serie&&y.data>x.data).map(([k])=>k);
 function quais(id,x,t,txt,sim,fn){cross=true;const l=seguintes(id,x),n=l.length-1;
- show(t,`<p>${txt}</p>${n?`<fieldset class="how one-col"><legend>Este lançamento se repete todo mês</legend><label><input type="radio" name="how" value="so" checked>Só este</label><label><input type="radio" name="how" value="prox">Este e os próximos (${n})</label></fieldset>`:''}`,'Voltar',sim,()=>{const ids=n&&document.querySelector('[name=how]:checked').value==='prox'?l:[id];$('dlg').close();fn(ids)},()=>$('dlg').close())}
+ show(t,`<p>${txt}</p>${n?`<fieldset class="how one-col"><legend>${x.serie?.startsWith('emp-')?'Este empréstimo tem outras parcelas depois desta':'Este lançamento se repete todo mês'}</legend><label><input type="radio" name="how" value="so" checked>Só este</label><label><input type="radio" name="how" value="prox">Este e os próximos (${n})</label></fieldset>`:''}`,'Voltar',sim,()=>{const ids=n&&document.querySelector('[name=how]:checked').value==='prox'?l:[id];$('dlg').close();fn(ids)},()=>$('dlg').close())}
 async function bgrava(ids,fn,ok){if(lgrava)return;if(!lcol)return bfalha('Os dados ainda não abriram.');lgrava=true;let ruim=0;
  for(let i=0;i<ids.length;i+=8)await Promise.all(ids.slice(i,i+8).map(async id=>{try{await fn(id)}catch{ruim++}}));
  lgrava=false;if(!ruim)bedit=null;ldesf=ldesf.filter(id=>lmapa.has(id));if(!ldesf.length)feito1('');trocou();base();
@@ -1683,7 +1712,9 @@ const bclique=e=>{const b=e.target.closest('button')||e.target.closest('.dh')?.q
  if(b.id==='bp'){bprox=!bprox;bedit=null;return base()}if(b.id==='bm'){blim+=bmostra;return base()}
  if(b.dataset.be!==undefined){const id=b.dataset.be;$('b-er').hidden=true;if(bedit===id)bedit=null;else{const x=lmapa.get(id);if(!x)return base();bedit=id;bo={tipo:x.tipo,item:bitem(x),sub:bsub(x),pag:bpag(x),banco:x.banco||'',data:x.data,valor:x.valor};bv={...bo}}base();return [...document.querySelectorAll('[data-be]')].find(y=>y.dataset.be===id)?.focus({preventScroll:true})}
  const id=bedit,x=lmapa.get(id);if(!x)return;
- if(b.id==='bx')return quais(id,x,'Excluir lançamento',`“${esc(x.desc||bnome(x))}”, de R$ ${reais(x.valor)}, com data de ${br(x.data)}, sairá da base e dos relatórios. Não é possível desfazer.`,'Excluir',ids=>bgrava(ids,async k=>{await lcol.doc(k).delete();lmapa.delete(k)},'excluir'));
+ const posB=()=>emprestimos([{id}]).then(r=>{if(!r.length)return;base();cross=false;show('Parcelas lançadas',`<p>${pnp(r.length)} na base, em Despesas Bancárias.</p>`,'','Ok',()=>$('dlg').close())});
+ if(b.id==='bemp'){bedit=null;base();return posB()}
+ if(b.id==='bx')return quais(id,x,'Excluir lançamento',`“${esc(x.desc||bnome(x))}”, de R$ ${reais(x.valor)}, com data de ${br(x.data)}, sairá da base e dos relatórios. Não é possível desfazer.${(n=>n?` ${n===1?'A parcela dele continua':`As ${n} parcelas dele continuam`} na base: para tirar, exclua a primeira e escolha “Este e os próximos”.`:'')(ehEmp(x)?parcDe(id):0)}`,'Excluir',ids=>bgrava(ids,async k=>{await lcol.doc(k).delete();lmapa.delete(k)},'excluir'));
  if(b.id==='bs'){bv.banco=pjunto(bv.banco);const f=falta1(bv),er=f.length?`Falta preencher: ${f.join(', ')}.`:bv.data!==bo.data?foraAno(bv):'',mud=['tipo','item','sub','pag','banco','data','valor'].filter(k=>bv[k]!==bo[k]);if(er)return bfalha(er);if(!mud.length){bedit=null;return base()}
   const v={...bv},o={...bo},salva=ids=>bgrava(ids,async k=>{const y=lmapa.get(k);if(!y)return;const z={...y};
    /* só muda o que a pessoa alterou; o resto continua como está na base */
@@ -1692,7 +1723,7 @@ const bclique=e=>{const b=e.target.closest('button')||e.target.closest('.dh')?.q
    if(mud.includes('banco')){delete z.banco;if(v.banco)z.banco=v.banco}
    if(mud.includes('valor'))z.valor=v.valor;
    if(mud.includes('data')){const [a,m]=v.data.split('-').map(Number),[a0,m0]=o.data.split('-').map(Number);z.data=k===id?v.data:maisMes(y.data.slice(0,8)+'01',(a-a0)*12+m-m0,+v.data.slice(8))}
-   await lcol.doc(k).set(z);lmapa.set(k,z)},'salvar');
+   await lcol.doc(k).set(z);lmapa.set(k,z)},'salvar').then(()=>{if(ids.length===1&&(mud.includes('item')||mud.includes('tipo')))return posB()});
   return seguintes(id,x).length>1?quais(id,x,'Salvar mudanças','Escolha onde aplicar as mudanças.','Salvar',salva):salva([id])}};
 for(const i of ['bl','de-c'])$(i).addEventListener('click',bclique);
 /* SINO. Avisos: contas vencidas, contas a vencer (até ap.an dias), entradas previstas (mesmo prazo) e categorias que gastaram mais que no mês anterior (mesma regra da seta vermelha).
