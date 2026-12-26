@@ -183,13 +183,15 @@ function frase(txt,cod,hoje=new Date()){const k=codigos(cod),out=[];let T=algar(
  let diaP='';
  for(const [s,vb] of q){const vs=vals(s);if(!vs.length){const w=quando(s,hoje);if(w.d&&out.length&&!out.at(-1).d)out.at(-1).d=w.d;const pp=sugere(s,'d',k).p;if(pp&&out.length&&out.at(-1).t==='d'&&!out.at(-1).p)out.at(-1).p=pp;continue}
   const V=vs[0],v=quantia(V[0]),y=sem(s),w=quando(s,hoje);let resto=s.slice(0,V.index)+' '+s.slice(V.index+V[0].length);
-  const t=/^(receb|ganh|vend|entrou|caiu)/i.test(vb)||!vb&&/\b(salario|bonus|recebimento)\b/.test(y)?'e':/^(investi|apliquei|guardei)/i.test(vb)||/\b(cdb|poupanca|tesouro|acoes)\b/.test(y)&&!/^pag/i.test(vb)?'i':'d',g=sugere(/^abasteci/i.test(vb)?s+' combustivel':/^vend/i.test(vb)?s+' vendas':s,t,k);
-  const par=y.match(/(\d{1,2})\s*(?:x\b|vezes|parcelas)/),mes=y.match(/(?:por|durante|proximos)\s+(\d{1,2})\s+meses/),nn=Math.min(60,+(par||mes||[0,1])[1]||1);
+  /* empréstimo recebido: um lançamento só; a quantidade e o valor das parcelas vão junto, para a pessoa conferir */
+  const emp=/\bemprestimo/.test(y)&&(/\b(peguei|pegamos|fiz|fizemos|contratei|contratamos|tomei)\b/.test(y)||/^(receb|entrou|caiu|ganh)/i.test(vb));
+  const t=emp||/^(receb|ganh|vend|entrou|caiu)/i.test(vb)||!vb&&/\b(salario|bonus|recebimento)\b/.test(y)?'e':/^(investi|apliquei|guardei)/i.test(vb)||/\b(cdb|poupanca|tesouro|acoes)\b/.test(y)&&!/^pag/i.test(vb)?'i':'d',g=sugere(/^abasteci/i.test(vb)?s+' combustivel':/^vend/i.test(vb)?s+' vendas':s,t,k);
+  const par=y.match(/(\d{1,2})\s*(?:x\b|vezes|parcelas)/),mes=y.match(/(?:por|durante|proximos)\s+(\d{1,2})\s+meses/),np=+(par||mes||[0,0])[1],nn=emp?1:Math.min(60,np||1);
   /* descrição: o que sobra sem verbo, valor, dia e forma de pagamento */
   let n=' '+resto+' ';const tira=r=>{n=n.replace(r,' ')};if(w.m){const j=semI(sem(n)).indexOf(w.m);if(j>=0&&sem(n).length===n.length)n=n.slice(0,j)+' '+n.slice(j+w.m.length)}
   tira(new RegExp('\\b(eu|meu|minha|meus|minhas|um|uma|'+VB+')(?=\\s|,|$)','gi'));tira(/\d{1,2}\s*(x|vezes|parcelas)(?=\s|,|$)(\s+de)?/i);tira(/(por|durante|pelos pr[oó]ximos)\s+\d{1,2}\s+meses/i);tira(/com\s+vencimento(\s+(no|em|para))?|vencendo|que vence|venc[ei]mento/gi);tira(/\s(n[oa]s?|em|com|pelo|via|de)?\s*(pix|boleto|dinheiro|cart[aã]o( de (cr[eé]dito|d[eé]bito))?|d[eé]bito( em conta| autom[aá]tico)?|cr[eé]dito)(?=\s|,|$)/gi);
   for(let i=0;i<4;i++)n=limpa(n).replace(/^(?:[,;.\s]+|(?:de|da|do|das|dos|com|n[oa]s?|em|para|pr[ao]|por|e|a|o|as|os|dia|foi|deu)\s+)+/i,'').replace(/(?:[,;.\s]+|\s+(?:de|da|do|com|n[oa]|em|para|por|e|a|o|dia))+$/i,'');if(/^(de|da|do|no|na|em|com|e|a|o)$/i.test(n))n='';n=n.slice(0,80);
   if(!n&&/^abasteci/i.test(vb))n='combustível';
-  const b={l:1,t,v,d:w.d,n:n?n[0].toUpperCase()+n.slice(1):'',...g};for(let i=0;i<nn;i++){let d=b.d;if(d&&i){const [A,M,D]=d.split('-').map(Number),u=new Date(A,M+i,0).getDate(),x=new Date(A,M-1+i,Math.min(D,u));d=certa(x.getFullYear(),x.getMonth()+1,x.getDate())}out.push({...b,d})}}
+  const b={l:1,t,v,d:w.d,n:emp?'Empréstimo':n?n[0].toUpperCase()+n.slice(1):'',...g,...(emp?{np,vp:vs[1]?quantia(vs[1][0]):0}:{})};for(let i=0;i<nn;i++){let d=b.d;if(d&&i){const [A,M,D]=d.split('-').map(Number),u=new Date(A,M+i,0).getDate(),x=new Date(A,M-1+i,Math.min(D,u));d=certa(x.getFullYear(),x.getMonth()+1,x.getDate())}out.push({...b,d})}}
  return out}
 raiz.LEITOR={arquivo,banco,frase,algar,vaos:null}})(typeof window==='undefined'?globalThis:window);

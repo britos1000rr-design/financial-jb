@@ -1357,10 +1357,21 @@ const empDest=v=>{const l=empSubs(),f=l.find(f=>f.k===v.emp?.s)||l.find(f=>!off.
 const empFalta=v=>{const e=v.emp||{};return [!e.vp&&'valor da parcela',!e.q&&'quantidade de parcelas',!e.d&&'primeiro vencimento'].filter(Boolean)};
 const empDatas=v=>Array.from({length:v.emp.q},(_,i)=>maisMes(v.emp.d,i));
 const empErro=v=>{const f=empFalta(v);if(f.length)return `Falta preencher: ${f.join(', ')}.`;if(v.emp.d<v.data)return 'O primeiro vencimento precisa ser no dia da entrada ou depois.';const d=empDest(v);if(off.has(d.item)||off.has(d.sub))return `Marque ${full1(d.sub)} em Configurações do Relatório para lançar as parcelas.`;const a=empDatas(v).find(x=>!anos().includes(+x.slice(0,4)));return a?`As parcelas chegam a ${a.slice(0,4)}, e esse ano não está marcado nas Premissas de Ano.`:''};
-const parcelas=v=>{const d=empDest(v),serie=Date.now()+'-'+Math.random().toString(36).slice(2,8);return empDatas(v).map((data,i)=>({tipo:'despesa',...d,pag:'',banco:v.banco||'',data,valor:v.emp.vp,desc:`${(allSubs().find(f=>f.k===d.sub)?.n||'Empréstimo').replace(/^Empréstimos$/,'Empréstimo')} ${i+1}/${v.emp.q}`,serie,via:'item',pai:v}))};
-const empTexto=v=>{if(!v.data||empFalta(v).length)return 'As parcelas entram sozinhas na base como despesa, todo mês no dia do primeiro vencimento, e o sino avisa antes de cada vencimento.';const l=empDatas(v),n=l.length;return `${n===1?'1 parcela':n+' parcelas'} de R$ ${reais(v.emp.vp)}, ${n===1?`em ${br(l[0])}`:`de ${br(l[0])} a ${br(l[n-1])}`}. Total de R$ ${reais(v.emp.vp*n)}.`};
+/* epar, na entrada, é a série das parcelas dela */
+const parcelas=v=>{const d=empDest(v),serie=v.epar=Date.now()+'-'+Math.random().toString(36).slice(2,8);return empDatas(v).map((data,i)=>({tipo:'despesa',...d,pag:'',banco:v.banco||'',data,valor:v.emp.vp,desc:`${(allSubs().find(f=>f.k===d.sub)?.n||'Empréstimo').replace(/^Empréstimos$/,'Empréstimo')} ${i+1}/${v.emp.q}`,serie,via:'item',pai:v}))};
+const empTexto=v=>{if(!v.data||empFalta(v).length)return 'As parcelas entram sozinhas na base como despesa, todo mês no dia do primeiro vencimento, e o sino avisa antes de cada vencimento.';const l=empDatas(v),n=l.length;return `${n===1?'1 parcela':n+' parcelas'} de R$ ${reais(v.emp.vp)}, ${n===1?`em ${br(l[0])}`:`de ${br(l[0])} a ${br(l[n-1])}`}. Total de R$ ${reais(v.emp.vp*n)}${(d=>!v.valor?'':d>0?`: R$ ${reais(d)} a mais que o recebido (juros e taxas)`:d<0?`: R$ ${reais(-d)} a menos que o recebido, confira`:', igual ao recebido')(v.emp.vp*n-v.valor)}.`};
 const empH=(p,v)=>{const e=v.emp||={vp:0,q:0,d:''};return `<fieldset class="empx"><legend>Parcelas do empréstimo</legend><label class="f"><span>Valor da parcela</span><span class="lv"><i>R$</i><input id="${p}-evp" data-c="evp" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${e.vp?reais(e.vp):''}"></span></label><div class="l2"><label class="f"><span>Quantidade</span><input id="${p}-eq" data-c="eq" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ex.: 12" value="${e.q||''}"></label><div class="f"><span>1º vencimento</span>${pick(p+'-ed',e.d)}</div></div><label class="f"><span>Lançar as parcelas em</span><select id="${p}-es" data-c="es">${empSubs().filter(f=>!off.has(f.k)).map(f=>`<option value="${esc(f.k)}"${f.k===empDest(v).sub?' selected':''}>${esc(f.n)}</option>`).join('')}</select></label><p class="tip" id="${p}-et" role="status">${empTexto(v)}</p></fieldset>`};
 const empLe=(v,t)=>{const c=t.dataset.c,e=v.emp;if(t.type==='date'&&t.id.endsWith('-ed')){e.d=t.value;paint(t.id)}else if(c==='evp'){e.vp=+digits(t.value).slice(0,11);t.value=e.vp?reais(e.vp):''}else if(c==='eq'){e.q=Math.min(480,+digits(t.value));t.value=e.q||''}else if(c==='es')e.s=t.value;else return false;return true};
+/* quantas parcelas o empréstimo tem na base. Os lançados antes de existir epar são achados pelo momento: as parcelas foram gravadas logo em seguida à entrada */
+const empTem=x=>{const s=new Set(empSubs().map(f=>f.k));return [...lmapa.values()].filter(y=>y.tipo==='despesa'&&y.serie&&(x.epar?y.serie===x.epar:s.has(y.sub)&&/ \d+\/\d+$/.test(y.desc||'')&&y.em>x.em&&y.em<x.em+2000)).length};
+/* BASE DE DADOS: parcelas de um empréstimo que já está lançado. Entram todas ou nenhuma. Devolve quantas entraram */
+async function empDepois(id){const x=lmapa.get(id);if(!x||!ehEmp(x)||empTem(x)||lgrava)return 0;const v={...x,emp:{vp:0,q:0,d:''}};let ps,dec;
+ for(;;){if(!await pedeEmp(v))return 0;ps=parcelas(v);const du=pares(ps);dec=du.size?await duvida(du):new Map();if(dec)break}
+ if(!lcol||lgrava)return -1;lgrava=true;const em=Date.now(),ok=[];let ruim=0;ps=ps.filter(p=>dec.get(p)?.faz!=='exc');
+ for(let i=0;i<ps.length;i+=8)await Promise.all(ps.slice(i,i+8).map(async(p,j)=>{const d=dec.get(p),o=d?.faz==='sob'&&lmapa.get(d.id),n={...limpo(p),em:em+i+j},z=o?{...sobre(o,n),serie:v.epar}:n,k=o?d.id:`${em+i+j}-${Math.random().toString(36).slice(2,8)}`;try{await lcol.doc(k).set(z);lmapa.set(k,z);ok.push({k,o})}catch{ruim++}}));
+ if(!ruim&&ok.length)try{const z={...lmapa.get(id),epar:v.epar};await lcol.doc(id).set(z);lmapa.set(id,z)}catch{ruim++}
+ if(ruim)await Promise.all(ok.map(async({k,o})=>{try{if(o){await lcol.doc(k).set(o);lmapa.set(k,o)}else{await lcol.doc(k).delete();lmapa.delete(k)}}catch{}}));
+ lgrava=false;trocou();return ruim?-1:ok.length}
 /* voz e arquivo: a pergunta aparece numa caixa, um empréstimo por vez. Devolve false se a pessoa voltar */
 function pedeEmp(v){return new Promise(ok=>{let fim=false;cross=true;const p='em';v.emp||={vp:0,q:0,d:''};
  show('Parcelas do empréstimo',`<p>${esc(v.desc||'Empréstimo')}, R$ ${reais(v.valor)}, recebido em ${br(v.data)}.</p><div id="em-c">${empH(p,v)}</div>`,'Voltar','Continuar',()=>{const e=empErro(v);if(e)return bad(e);fim=true;$('dlg').close()},()=>$('dlg').close());
@@ -1413,7 +1424,7 @@ $('lq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||l
  else if(b.id==='lq-no'){cross=true;show('Descartar a lista',`<p>${lrev.length===1?'O lançamento encontrado será descartado':`Os ${lrev.length} lançamentos encontrados serão descartados`} sem entrar na base.</p>`,'Voltar','Descartar',()=>{lrev=[];labre=-1;$('dlg').close();conferir()},()=>$('dlg').close())}
  else if(b.id==='lq-ok')gravar(lrev.filter(v=>v.on&&!erro1(v)),true)});
 /* gravação: um documento por lançamento, na área privada da pessoa */
-const limpo=v=>({tipo:v.tipo,data:v.data,valor:v.valor,item:v.item,...(v.tipo==='despesa'&&v.sub?{sub:v.sub}:{}),...(v.tipo==='despesa'&&v.pag?{pag:v.pag}:{}),...(v.desc?{desc:v.desc}:{}),...(v.serie?{serie:v.serie}:{}),...(v.banco&&pjunto(v.banco)?{banco:pjunto(v.banco).slice(0,40)}:{}),via:v.via||'item'});
+const limpo=v=>({tipo:v.tipo,data:v.data,valor:v.valor,item:v.item,...(v.tipo==='despesa'&&v.sub?{sub:v.sub}:{}),...(v.tipo==='despesa'&&v.pag?{pag:v.pag}:{}),...(v.desc?{desc:v.desc}:{}),...(v.serie?{serie:v.serie}:{}),...(v.epar&&ehEmp(v)?{epar:v.epar}:{}),...(v.banco&&pjunto(v.banco)?{banco:pjunto(v.banco).slice(0,40)}:{}),via:v.via||'item'});
 const valida=x=>x&&LG[x.tipo]&&/^\d{4}-\d\d-\d\d$/.test(x.data)&&Number.isInteger(x.valor)&&x.valor>0&&typeof x.item==='string';
 function trocou(){lanc=[...lmapa.values()];resumo();if(!$('bd').hidden&&!bedit)base();if(!lgrava&&!pabre&&!$('lan').hidden)lista()}
 const falha=t=>{if(t)feito1('');$('l-er').textContent=t;$('l-er').hidden=!t};
@@ -1596,6 +1607,7 @@ function receber(r,c,linhas,via){const T={e:'entrada',d:'despesa',i:'investiment
   if(/^\d{4}-\d\d-\d\d$/.test(o.d)&&isoD(day(o.d))===o.d)v.data=o.d;
   const it=k(o.c);if(it.startsWith(LG[tipo].g+'/'))v.item=it;
   if(tipo==='despesa'){const s=k(o.s),pg=k(o.p);if(s.startsWith('sub/')){const de=usados('despesas').find(x=>usadas(x.k).some(f=>f.k===s));if(de&&(!v.item||v.item===de.k)){v.sub=s;v.item=de.k}}if(pg.startsWith('pagamento/'))v.pag=pg}
+  if(ehEmp(v)&&(+o.np>0||+o.vp>0))v.emp={vp:Math.round((+o.vp||0)*100),q:Math.min(480,Math.round(+o.np||0)),d:''};
   if(!v.valor&&!v.data&&!v.item)continue;
   if(linhas&&v.valor){const s=linhas[+o.l-1]||'';v.duv=!(s.match(/\d[\d.,]*/g)||[]).some(n=>centavos(n.replace(/[.,]+$/,''))===v.valor)}
   const e=erro1(v);v.pend=!!e||!!v.duv;v.rep=avRep(v,pares([v]).get(v));v.on=!e&&!v.duv;l.push(v)}
@@ -1661,7 +1673,7 @@ const semAc=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 const bitem=x=>{const g=grupo(x);return g.item&&every(LG[x.tipo].g).some(i=>i.k===g.item)?g.item:''},bpag=x=>{const k=x.pag?grupo(x).fim(x.pag):'';return every('pagamento').some(i=>i.k===k)?k:''},bsub=x=>x.sub&&allSubs().some(f=>f.k===x.sub)?x.sub:'';
 const bnome=x=>{const i=bitem(x),s=bsub(x),n=i?full1(i):'Sem categoria';return s?`${n}: ${allSubs().find(f=>f.k===s).n}`:n};
 const blinha=x=>[LG[x.tipo].n,x.desc?bnome(x):'',bpag(x)?full1(bpag(x)):'',br(x.data),x.banco||'',x.serie?'todo mês':''].filter(Boolean).join(' · ');
-const bform=id=>bedit===id?`<div class="lf" id="bf"></div><p class="le" id="be" role="alert" hidden></p><div class="l2"><button type="button" class="lse bx" id="bx">Excluir</button><button type="button" class="lgo" id="bs">Salvar</button></div>`:'';
+const bform=id=>bedit===id?`${(x=>!x||!ehEmp(x)?'':(n=>n?`<p class="tip">${n===1?'1 parcela':n+' parcelas'} deste empréstimo na base.</p>`:'<button type="button" class="lse" id="bemp">Informar parcelas</button>')(empTem(x)))(lmapa.get(id))}<div class="lf" id="bf"></div><p class="le" id="be" role="alert" hidden></p><div class="l2"><button type="button" class="lse bx" id="bx">Excluir</button><button type="button" class="lgo" id="bs">Salvar</button></div>`:'';
 const bcampos=()=>{if(bedit&&$('bf'))campos($('bf'),bv,()=>{$('be').hidden=true});else bedit=null};
 /* o mesmo editor serve à Base de dados e à tela de detalhes: redesenha a que estiver aberta */
 const base=()=>$('de').hidden?baseLista():detalhe();
@@ -1709,7 +1721,9 @@ const bclique=e=>{const b=e.target.closest('button')||e.target.closest('.dh')?.q
  if(b.id==='bp'){bprox=!bprox;bedit=null;return base()}if(b.id==='bm'){blim+=bmostra;return base()}
  if(b.dataset.be!==undefined){const id=b.dataset.be;$('b-er').hidden=true;if(bedit===id)bedit=null;else{const x=lmapa.get(id);if(!x)return base();bedit=id;bo={tipo:x.tipo,item:bitem(x),sub:bsub(x),pag:bpag(x),banco:x.banco||'',data:x.data,valor:x.valor};bv={...bo}}base();return [...document.querySelectorAll('[data-be]')].find(y=>y.dataset.be===id)?.focus({preventScroll:true})}
  const id=bedit,x=lmapa.get(id);if(!x)return;
- if(b.id==='bx')return quais(id,x,'Excluir lançamento',`“${esc(x.desc||bnome(x))}”, de R$ ${reais(x.valor)}, com data de ${br(x.data)}, sairá da base e dos relatórios. Não é possível desfazer.`,'Excluir',ids=>bgrava(ids,async k=>{await lcol.doc(k).delete();lmapa.delete(k)},'excluir'));
+ const depois=()=>empDepois(id).then(n=>{base();if(n<0)return bfalha('As parcelas não foram salvas. Tente de novo.');if(!n)return;cross=false;show('Parcelas lançadas',`<p>${n===1?'1 parcela entrou':n+' parcelas entraram'} na base como despesa.</p>`,'','Ok',()=>$('dlg').close())});
+ if(b.id==='bemp'){bedit=null;base();return depois()}
+ if(b.id==='bx')return quais(id,x,'Excluir lançamento',`“${esc(x.desc||bnome(x))}”, de R$ ${reais(x.valor)}, com data de ${br(x.data)}, sairá da base e dos relatórios. Não é possível desfazer.${(n=>!n?'':` ${n===1?'A parcela dele continua':`As ${n} parcelas dele continuam`} na base: para tirar, exclua a primeira e escolha “Este e os próximos”.`)(ehEmp(x)?empTem(x):0)}`,'Excluir',ids=>bgrava(ids,async k=>{await lcol.doc(k).delete();lmapa.delete(k)},'excluir'));
  if(b.id==='bs'){bv.banco=pjunto(bv.banco);const f=falta1(bv,0,'bf'),er=f.length?`Falta preencher: ${f.join(', ')}.`:bv.data!==bo.data?foraAno(bv):'',mud=['tipo','item','sub','pag','banco','data','valor'].filter(k=>bv[k]!==bo[k]);if(er)return bfalha(er);if(!mud.length){bedit=null;return base()}
   const v={...bv},o={...bo},salva=ids=>bgrava(ids,async k=>{const y=lmapa.get(k);if(!y)return;const z={...y};
    /* só muda o que a pessoa alterou; o resto continua como está na base */
@@ -1718,7 +1732,7 @@ const bclique=e=>{const b=e.target.closest('button')||e.target.closest('.dh')?.q
    if(mud.includes('banco')){delete z.banco;if(v.banco)z.banco=v.banco}
    if(mud.includes('valor'))z.valor=v.valor;
    if(mud.includes('data')){const [a,m]=v.data.split('-').map(Number),[a0,m0]=o.data.split('-').map(Number);z.data=k===id?v.data:maisMes(y.data.slice(0,8)+'01',(a-a0)*12+m-m0,+v.data.slice(8))}
-   await lcol.doc(k).set(z);lmapa.set(k,z)},'salvar');
+   await lcol.doc(k).set(z);lmapa.set(k,z)},'salvar').then(()=>{if(ids.length===1&&(mud.includes('item')||mud.includes('tipo')))return depois()});
   return seguintes(id,x).length>1?quais(id,x,'Salvar mudanças','Escolha onde aplicar as mudanças.','Salvar',salva):salva([id])}};
 for(const i of ['bl','de-c'])$(i).addEventListener('click',bclique);
 /* SINO. Avisos: contas vencidas, contas a vencer (até ap.an dias), entradas previstas (mesmo prazo) e categorias que gastaram mais que no mês anterior (mesma regra da seta vermelha).
