@@ -145,7 +145,7 @@ function arquivo(ls,cod,hoje=new Date(),vaos=raiz.LEITOR.vaos){raiz.LEITOR.vaos=
   if(x.fat){if(PAGF.test(y)&&(x.q<0||/recebido|efetuado|obrigado|pagto/.test(y)))continue;t=x.q<0||/estorno|devolu/.test(y)?'e':'d'}
   else if(x.q<0)t='d';else if(!x.q&&SAI.test(y)&&!ENT.test(y))t='d';else if(x.q>0||marca)t='e';else if(x.sec)t=x.sec>0?'e':'d';else t=ENT.test(y)?'e':'d';
   if(t==='d'&&!x.fat&&INV.test(y)&&!/resgate/.test(y))t='i';
-  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,x:1,...g})}
+  let g=sugere([x.nome,x.base||''].join(' '),t,k);const h=sugere(x.n,t,k);g=g.c?{...g,p:g.p||h.p}:{...h,p:g.p||h.p};if(x.fat&&t==='d')g.p=acha(k.p,'Cartão de Crédito');out.push({l:x.l,t,v:x.v,d:x.d,n:x.nome,m:x.mov,tx:x.n,x:1,...g})}
  return out}
 
 /* BANCO: primeiro o nome do arquivo, depois o topo do documento (antes da primeira movimentação) e, por fim, endereço de site ou ouvidoria em qualquer parte. Nome de banco dentro de uma movimentação não vale: é de quem recebeu ou pagou */
