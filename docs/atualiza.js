@@ -1,5 +1,5 @@
 /* VERSÃO NOVA: ao abrir, compara com a que está na internet. Se houver outra, mostra a caixa com o que mudou; um toque baixa, confere e reabre já na saudação */
-(()=>{const MINHA='1.7',num=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0),META='financas-meta';
+(()=>{const MINHA='1.8',num=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0),META='financas-meta';
 try{window.ATUALIZOU=sessionStorage.getItem('atualizou')==='1';sessionStorage.removeItem('atualizou')}catch{window.ATUALIZOU=false}
 if(!('serviceWorker' in navigator)||!window.caches||location.protocol==='file:')return;
 let adiada='',saiu=0,ocupado=false,nova=null;
