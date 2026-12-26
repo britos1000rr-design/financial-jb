@@ -1,4 +1,5 @@
 [
+ {"n":"1.7","novidades":["Itens do arquivo classificados pelo histórico dos outros meses, em verde","Marcar vários lançamentos na Base de dados e informar o banco de uma vez"]},
  {"n":"1.6","novidades":["Alerta de repetido também quando o valor é igual em outro dia do mesmo mês"]},
  {"n":"1.5","novidades":["Alerta de lançamento repetido, com as opções Lançar, Excluir ou Sobrepor"]},
  {"n":"1.4","novidades":["Campo Banco nos lançamentos feitos à mão","Campo Banco ao editar um lançamento"]},
