@@ -1,30 +1,12 @@
 {
- "n": "1.14",
- "id": "5525b1ed641b",
+ "n": "1.11",
+ "id": "c4d5010c9a5e",
  "versoes": [
-  {
-   "n": "1.14",
-   "novidades": [
-    "Detalhes do item na lista do arquivo: toque no texto para ver a linha original e o que foi lido",
-    "O quadradinho marca o item"
-   ]
-  },
-  {
-   "n": "1.13",
-   "novidades": [
-    "Em Premissas de Entradas: Recebimento de outra conta titular"
-   ]
-  },
-  {
-   "n": "1.12",
-   "novidades": [
-    "Em Pessoais: Transferência entre contas titular e Recebimento de outra conta titular"
-   ]
-  },
   {
    "n": "1.11",
    "novidades": [
-    "Categoria Despesas Bancárias, com Tarifas, Mensalidades, Anuidade e Outros"
+    "Novas subcategorias em Despesas Bancárias: Consórcio, Empréstimos, Crediário, Limite de Conta e outras",
+    "Empréstimos nas entradas, com as parcelas lançadas sozinhas e aviso no sino"
    ]
   },
   {
@@ -78,11 +60,30 @@
     "Nome do banco guardado em cada lançamento do extrato",
     "Textos da lista em uma linha só"
    ]
+  },
+  {
+   "n": "1.2",
+   "novidades": [
+    "Aviso de versão nova ao abrir, com um botão para atualizar"
+   ]
+  },
+  {
+   "n": "1.1",
+   "novidades": [
+    "Lista do arquivo com o nome do estabelecimento",
+    "Tipo do lançamento com as palavras do arquivo"
+   ]
+  },
+  {
+   "n": "1.0",
+   "novidades": [
+    "Primeira versão"
+   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "2d96ec3226ed60d5fbe04a6cc4ab899199ba699b36c5ed2c45012b249824cb47",
+  "atualiza.js": "c0440ae10feede6026554cd646c499dff4e3146ca7ea9d7ba5b25b0b16685372",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -94,8 +95,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "58f6f6fbbe51f231a3e71071176926ba0b9c60ff14d6d7791db8bb05b51666c0",
-  "leitor.js": "e12191af32c41825b43d41e54ed50c54f2d1361f42e79479bf20718cf2fa222d",
+  "index.html": "ef61a57ea703ded3c266992a6cb0c995ddb694ed240b2bce536fed2d400a3e37",
+  "leitor.js": "405d5f30059485f674e31e2787e0ea34ca2361800a4f343cc2c638c327edf75b",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",

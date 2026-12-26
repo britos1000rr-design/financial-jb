@@ -1,8 +1,5 @@
 [
- {"n":"1.14","novidades":["Detalhes do item na lista do arquivo: toque no texto para ver a linha original e o que foi lido","O quadradinho marca o item"]},
- {"n":"1.13","novidades":["Em Premissas de Entradas: Recebimento de outra conta titular"]},
- {"n":"1.12","novidades":["Em Pessoais: Transferência entre contas titular e Recebimento de outra conta titular"]},
- {"n":"1.11","novidades":["Categoria Despesas Bancárias, com Tarifas, Mensalidades, Anuidade e Outros"]},
+ {"n":"1.11","novidades":["Novas subcategorias em Despesas Bancárias: Consórcio, Empréstimos, Crediário, Limite de Conta e outras","Empréstimos nas entradas, com as parcelas lançadas sozinhas e aviso no sino"]},
  {"n":"1.10","novidades":["Lista do arquivo separada em entradas, saídas e forma de pagamento, com filtros e grupos que abrem e fecham"]},
  {"n":"1.9","novidades":["Excluir vários lançamentos de uma vez na Base de dados, com Desfazer"]},
  {"n":"1.8","novidades":["Botão Enviar os verdes na lista do arquivo"]},
