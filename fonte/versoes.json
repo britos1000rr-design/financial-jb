@@ -1,4 +1,5 @@
 [
+ {"n":"1.12","novidades":["Em Pessoais: Transferência entre contas titular e Recebimento de outra conta titular"]},
  {"n":"1.11","novidades":["Categoria Despesas Bancárias, com Tarifas, Mensalidades, Anuidade e Outros"]},
  {"n":"1.10","novidades":["Lista do arquivo separada em entradas, saídas e forma de pagamento, com filtros e grupos que abrem e fecham"]},
  {"n":"1.9","novidades":["Excluir vários lançamentos de uma vez na Base de dados, com Desfazer"]},
