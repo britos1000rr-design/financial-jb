@@ -1,7 +1,13 @@
 {
- "n": "1.21",
- "id": "4b3d4a28f4cf",
+ "n": "1.22",
+ "id": "7e3b39c9c8b1",
  "versoes": [
+  {
+   "n": "1.22",
+   "novidades": [
+    "Nova categoria de despesas: Pagamentos a terceiros de Renda Extra"
+   ]
+  },
   {
    "n": "1.21",
    "novidades": [
@@ -73,17 +79,11 @@
    "novidades": [
     "Categoria Despesas Bancárias, com Tarifas, Mensalidades, Anuidade e Outros"
    ]
-  },
-  {
-   "n": "1.10",
-   "novidades": [
-    "Lista do arquivo separada em entradas, saídas e forma de pagamento, com filtros e grupos que abrem e fecham"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "0bc654dfe1a3d1a9dcaa039aff1f0f1c8d8bc6a86053df96beab6028a370effe",
+  "atualiza.js": "39b613237f0d20b0c0d0231912fdcf0c553fd2be44d969e79e12e234b18d9b2b",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -95,8 +95,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "c6bbabf535546f37aba5addaa8168ac90ee5c05eea8f7d4c38b7db7b62e30494",
-  "leitor.js": "bc6d405427f58e2a418d4bb699f3fcdc63b52b9a069302e562909280e6a94b1b",
+  "index.html": "f0cf7d06a73e14208c09796797574610ab24382fcb926f432971c62358852658",
+  "leitor.js": "6d49e0362227fc89f460a5cd02213bd9d6cd3815ba05cacd0257664d38bbdf96",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
