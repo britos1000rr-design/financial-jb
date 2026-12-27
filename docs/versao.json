@@ -1,7 +1,13 @@
 {
- "n": "1.26",
- "id": "1340470878be",
+ "n": "1.27",
+ "id": "c187e85085d1",
  "versoes": [
+  {
+   "n": "1.27",
+   "novidades": [
+    "Em Moradia e em Pessoais: Lavanderia"
+   ]
+  },
   {
    "n": "1.26",
    "novidades": [
@@ -71,18 +77,11 @@
     "Informar as parcelas de um empréstimo que já está na Base de dados",
     "Total de juros e taxas do empréstimo"
    ]
-  },
-  {
-   "n": "1.15",
-   "novidades": [
-    "Em Despesas Bancárias: Consórcio, Empréstimos, Empréstimo Pessoal, Consignado e no Cartão, Crediário e Limite de Conta",
-    "Empréstimos nas entradas: as parcelas entram sozinhas na base, a partir do primeiro vencimento que você escolher, com aviso no sino"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "a6d59716644d627756ac049d841b83d07bf54946075176f52ca9840c590d2a0e",
+  "atualiza.js": "5c6b14384a7c31f07589d71d485b43537056f6c02ac002dff9c839b9d751f8d6",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -94,8 +93,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "0226948a3e2c727bc68fa0e49d261d19f8d4540db37b962929d27430ea299076",
-  "leitor.js": "c08669b9549928316b17deabc22dae764e74dc64c6d6b6bb4f091b612457263a",
+  "index.html": "9ea2e9b8d4d34d29a398146c3add3ca66f4b21dc4c283b10770b5e67035fe20f",
+  "leitor.js": "269a154acba24f1c31b9f0d7ab060b1b64580b342de894986903ac79ecade3c0",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
