@@ -35,7 +35,7 @@ const R=[[/(terceiro|repass|\bpag|\bpgto).*renda extra|renda extra.*(terceiro|re
  [/jantar|pizzaria|\bpizza\b/,'Alimentação','Jantar'],[/almoco|restaurante|self service|churrascaria/,'Alimentação','Almoço'],
  [/lanchonete|mcdonald|burger|\bbk\b|subway|starbucks|\bcafe\b|cafeteria|\bbar\b|sorvete|acougue|habib|outback|lanche/,'Alimentação','Outros'],
  [/hotel|pousada|airbnb|booking|hostel|resort/,'Lazer','Hotel'],[/latam|\bgol\b|azul linhas|decolar|123 ?milhas|passagem aerea|maxmilhas/,'Lazer','Passagem Aérea'],[/clickbus|passagem de onibus|rodoviari|viacao/,'Lazer','Passagem Rodoviária'],
- [/netflix|spotify|disney|hbo|\bmax\b|prime ?video|amazon ?prime|globoplay|youtube|steam|playstation|xbox|nintendo|deezer|paramount|apple\.com|apple com bill/,'Lazer','Hobbies'],
+ [/netflix|spotify|disney|hbo|\bmax\b|prime ?video|amazon ?prime|globoplay|youtube|deezer|paramount|apple\.com|apple com bill|\bassinaturas?\b|icloud|google one|crunchyroll/,'Pessoais','Assinaturas'],[/steam|playstation|xbox|nintendo/,'Lazer','Hobbies'],
  [/cinema|cinemark|ingresso|teatro|\bshow\b|parque|sympla|eventim|museu|kinoplex/,'Lazer','Passeios'],
  [/papelaria|kalunga|material escolar|materiais escolares/,'Família','Materiais Escolares'],[/escola|colegio|creche|mensalidade escolar/,'Família','Escola'],
  [/academia|smart ?fit|bluefit|natacao|futebol|wellhub|gympass|total ?pass/,'Família','Esportes'],[/curso|udemy|alura|faculdade|universidade|hotmart|duolingo|ingles/,'Família','Cursos'],
