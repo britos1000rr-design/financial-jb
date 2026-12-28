@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- nada sai desta página: só scripts daqui e só conexões com o próprio servidor local -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Painel financeiro</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div><h1>Painel financeiro</h1><p id="origem" class="leve">Carregando…</p></div>
+  <div class="acoes"><button type="button" id="recarregar" hidden>Atualizar dados</button><button type="button" id="abrir">Abrir arquivos</button><input type="file" id="arquivo" multiple accept=".csv,.tsv,.txt,.ofx,.xlsx,.xls,.json" hidden></div>
+</header>
+<p id="ficticio" class="faixa" hidden><strong>Dados fictícios.</strong> São exemplos para conhecer o painel, não as suas finanças.</p>
+<main>
+  <section id="vazio" class="cartao" hidden>
+    <h2>Nenhum extrato carregado</h2>
+    <p>Coloque os arquivos CSV, XLSX, XLS ou OFX do banco em <code>painel/dados/</code> e clique em Atualizar dados, ou arraste-os para esta página.</p>
+    <p class="leve">Os arquivos são lidos só neste computador.</p>
+    <button type="button" id="exemplo" class="forte" hidden>Ver com dados fictícios</button>
+  </section>
+  <div id="painel" hidden>
+    <div class="filtros">
+      <label>Período <select id="mes"></select></label>
+      <label>Conta <select id="conta"></select></label>
+      <span id="situacao" class="leve"></span>
+    </div>
+    <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+    <section class="cartao"><h2>Qualidade dos dados</h2><p id="q-resumo" class="leve"></p><div id="qualidade"></div></section>
+    <div class="dupla">
+      <section class="cartao"><h2>Entradas e saídas por mês</h2><p class="leve" id="g-nota"></p><div class="grafico"><canvas id="g-mes" role="img" aria-label="Entradas e saídas por mês. Os valores estão na tabela logo abaixo."></canvas></div>
+        <details><summary>Saldo líquido mensal em tabela</summary><div class="rola"><table><thead><tr><th>Mês<th class="n">Receitas<th class="n">Despesas<th class="n">Saldo<th class="n">Poupança<th class="n">Investido<th>Situação</tr></thead><tbody id="t-mes"></tbody></table></div></details></section>
+      <section class="cartao"><h2>Gastos por categoria</h2><p class="leve">Clique em uma barra para ver só essa categoria na tabela.</p><div class="grafico" id="g-cat-c"><canvas id="g-cat" role="img" aria-label="Gastos por categoria. Os valores estão na tabela logo abaixo."></canvas></div>
+        <details><summary>Categorias em tabela</summary><div class="rola"><table><thead><tr><th>Categoria<th class="n">Gasto<th class="n">Parte do total</tr></thead><tbody id="t-cat"></tbody></table></div></details></section>
+    </div>
+    <section class="cartao"><h2>Recorrências e assinaturas</h2><p class="leve" id="r-resumo"></p><div class="rola"><table><thead><tr><th>Nome<th>Tipo<th>Categoria<th>Conta<th>Ritmo<th class="n">Último valor<th class="n">Variação<th>Última vez<th>Situação</tr></thead><tbody id="t-rec"></tbody></table></div></section>
+    <section class="cartao" id="s-mov"><h2>Transações</h2>
+      <div class="filtros"><label class="cresce">Buscar <input type="search" id="busca" placeholder="Descrição, categoria, conta, data ou valor" autocomplete="off" spellcheck="false"></label>
+        <label>Tipo <select id="tipo"><option value="">Todos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option><option value="investimento">Investimentos</option><option value="transferencia">Transferências internas</option><option value="fora">Fora do cálculo</option></select></label>
+        <label>Categoria <select id="categoria"></select></label></div>
+      <p class="leve" id="m-resumo" aria-live="polite"></p>
+      <div class="rola"><table id="mov"><thead><tr><th aria-sort="descending"><button type="button" data-o="data">Data</button><th><button type="button" data-o="desc">Descrição</button><th><button type="button" data-o="cat">Categoria</button><th><button type="button" data-o="conta">Conta</button><th><button type="button" data-o="nat">Tipo</button><th class="n"><button type="button" data-o="v">Valor</button></tr></thead><tbody id="t-mov"></tbody></table></div>
+      <div class="paginas"><button type="button" id="ant">Anterior</button><span id="pag" class="leve"></span><button type="button" id="prox">Próxima</button></div>
+    </section>
+  </div>
+</main>
+<script src="../docs/lib/xlsx.full.min.js"></script>
+<script src="lib/chart.umd.js"></script>
+<script src="../fonte/leitor.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
