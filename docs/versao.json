@@ -1,7 +1,14 @@
 {
- "n": "1.33",
- "id": "b05864449868",
+ "n": "1.34",
+ "id": "a1596b660e82",
  "versoes": [
+  {
+   "n": "1.34",
+   "novidades": [
+    "Página nova, Programação: contas a pagar e entradas dos próximos meses, com quanto vai entrar, sair e sobrar em cada mês",
+    "Programar uma vez, todo mês, toda semana, a cada 15 dias, todo ano ou parcelado"
+   ]
+  },
   {
    "n": "1.33",
    "novidades": [
@@ -67,17 +74,11 @@
    "novidades": [
     "Em Pessoais: Assinaturas, já sugerida para Netflix, Spotify e parecidos"
    ]
-  },
-  {
-   "n": "1.22",
-   "novidades": [
-    "Nova categoria de despesas: Pagamentos a terceiros de Renda Extra"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "62e6de13b2d4a22416fe1d0b317b90457a414e83fafe340ca4488a20836c0ee0",
+  "atualiza.js": "c4281934d029399f745cb1e683c2cf0fb4b1167f5c024f3d84f2619787244bd5",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -89,7 +90,7 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "1ae94f4c04d159424b5777a1d2255022fb354152c6d555117e80d87d15171ec2",
+  "index.html": "7c9edb1ca9cf6a629c3aeb68ca2657e41cb95cce5990cad1656f66c5e1f05ad3",
   "leitor.js": "36c15e290472288d58f4bea9c0a3d004615b4d86cb0058c8bd7684c1e3ac7974",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
