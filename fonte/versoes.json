@@ -1,4 +1,5 @@
 [
+ {"n":"1.37","novidades":["Despesas por Categoria: o que está previsto aparece em amarelo e volta à cor padrão quando for pago"]},
  {"n":"1.36","novidades":["Página Inicial: o que ainda vai entrar fica à parte, em Previsão de entradas, e o Saldo previsto mostra como fica depois de receber e pagar tudo","Entradas com o botão Marcar como recebido"]},
  {"n":"1.35","novidades":["Página Inicial: o que ainda não foi pago sai das Despesas e dos saldos e fica à parte, em Previsão de despesas"]},
  {"n":"1.34","novidades":["Página nova, Programação: contas a pagar e entradas dos próximos meses, com quanto vai entrar, sair e sobrar em cada mês","Programar uma vez, todo mês, toda semana, a cada 15 dias, todo ano ou parcelado"]},

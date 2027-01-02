@@ -1,7 +1,13 @@
 {
- "n": "1.36",
- "id": "26b430df9e7e",
+ "n": "1.37",
+ "id": "83a877acf48a",
  "versoes": [
+  {
+   "n": "1.37",
+   "novidades": [
+    "Despesas por Categoria: o que está previsto aparece em amarelo e volta à cor padrão quando for pago"
+   ]
+  },
   {
    "n": "1.36",
    "novidades": [
@@ -69,17 +75,11 @@
    "novidades": [
     "Detalhes do item da lista: horário, pessoa ou estabelecimento e outros dados que vierem no extrato"
    ]
-  },
-  {
-   "n": "1.25",
-   "novidades": [
-    "Página de detalhes da Página Inicial refeita: indicadores, destaques, gráfico de rosca, ritmo do mês, dias da semana e maiores gastos"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "012b323fc500a59791f7c8b416e099797eae5e8dd0e09294071c30d0f8eddeb5",
+  "atualiza.js": "e3398929ebd296ced4f976a6fa819b85ffdc309714a209ec239def42cbfe60c8",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -91,7 +91,7 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "762b9fcae09e53c1097158760609ac8014c77d9916a8e26fa71fd0a5ad8d0bdf",
+  "index.html": "1fad8ef70c4c1300ff48fdd72423f74c4c8035495dd2b50216ee95d7d79e8813",
   "leitor.js": "36c15e290472288d58f4bea9c0a3d004615b4d86cb0058c8bd7684c1e3ac7974",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
