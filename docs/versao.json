@@ -1,7 +1,13 @@
 {
- "n": "1.30",
- "id": "9de3eca1badc",
+ "n": "1.31",
+ "id": "5b7bf227b70e",
  "versoes": [
+  {
+   "n": "1.31",
+   "novidades": [
+    "Em Pessoais: Aplicativos, já sugerida para Shopee, Mercado Livre, Amazon, AliExpress e Temu"
+   ]
+  },
   {
    "n": "1.30",
    "novidades": [
@@ -69,17 +75,11 @@
     "Forma de pagamento lida no arquivo já aparece em cada item da lista: é só conferir",
     "Mais textos de extrato reconhecidos: débito, crédito, boleto, saque e tarifas"
    ]
-  },
-  {
-   "n": "1.19",
-   "novidades": [
-    "Filtros na Base de dados: categoria, subcategoria, forma de pagamento e categoria de entrada, com o total do que foi encontrado"
-   ]
   }
  ],
  "arquivos": {
   "aparelho.js": "e7477153a044433c72350de108855e9d1827b5e08efad1d67d23709dbe4f47aa",
-  "atualiza.js": "7ff7cf538090606715d67ff2665582b56bfedd659b57cde9d9a87fdb11c271fb",
+  "atualiza.js": "9fdac7d5b98d6f800121703ba7489f4ba21277a6ffe7a39bd9063094138c868f",
   "fontes/poppins-latin-400.woff2": "cf389bd7676987d73945cc6537a8284a5111ab565414a7e73bf93c7bdfc84092",
   "fontes/poppins-latin-500.woff2": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47",
   "fontes/poppins-latin-600.woff2": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61",
@@ -91,8 +91,8 @@
   "icone-512.png": "c1e274321f2270fd65df1a39d9c1c3341bbb4903c34287fbf5e58fa0e7997554",
   "icone-m-192.png": "98206cdc5ba0352fc6b15a8528d7dfbfe372cc8a1ec4dc987ac4e31e0286ffb7",
   "icone-m-512.png": "25afdbd526dc51a08f918cec8a6734389ee52265456b591058be6ee7e3e3e45e",
-  "index.html": "8ee126978cfe01e2d8928896a8604a1ffd5e40b7fdeed15aa5a0b88a015eb393",
-  "leitor.js": "317476e11cd8733dd3c3dd30cfcecfb24e42956223bbd27a37369636b86b5e67",
+  "index.html": "1ecd0fb076927e00c1275b25fee034ab80a027512975f8906193de2e747fdedc",
+  "leitor.js": "0f14de7a0138e331bc0f1017b67affef8a64f3a0e06d34c66e2373ba72367f0c",
   "lib/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "lib/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "lib/xlsx.full.min.js": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
