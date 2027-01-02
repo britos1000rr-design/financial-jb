@@ -540,7 +540,7 @@ const SUB={
  Pets:['Veterinário','Ração','Medicamentos','Vacinas','Brinquedos','Outros'],
  Lazer:['Custos de Viagens','Hotel','Passagem Aérea','Passagem Rodoviária','Passagem Ferroviária','Hobbies','Passeios','Outros'],
  Família:['Escola','Materiais Escolares','Esportes','Cursos','Outros'],
- Pessoais:['Roupas','Calçados','Acessórios','Estética','Apostas com jogos','Gastos com beleza','Higiene','Assinaturas','Shopee','Mercado Livre','Temu','AliExpress','Outros apps','Lavanderia','Transferência entre contas titular','Recebimento de outra conta titular','Outros'],
+ Pessoais:['Roupas','Calçados','Acessórios','Estética','Apostas em Rifa','Aposta com Loteria Caixa','Gastos com beleza','Higiene','Assinaturas','Shopee','Mercado Livre','Temu','AliExpress','Outros apps','Lavanderia','Transferência entre contas titular','Recebimento de outra conta titular','Outros'],
  'Despesas Bancárias':['Tarifas','Mensalidades','Anuidade','Consórcio','Empréstimos','Empréstimo Pessoal','Empréstimo Consignado','Empréstimo no Cartão','Crediário','Limite de Conta','Seguros','Outros'],
  'Pagamentos a terceiros de Renda Extra':['Outros'],
  'Fatura de Cartão de Crédito':['Pagamento da fatura','Outros']};
@@ -657,8 +657,8 @@ const flat=g=>g==='entradas'||g==='pagamento'||g==='investimentos',side=m=>{cons
 const cat=k=>top((whole(k)||PARTS.includes(k)&&whole(TRIP))?.to||born(k));
 const trial=(l,fn)=>{const o=recl;recl=l;try{return fn()}finally{recl=o}};
 const path=k=>k.startsWith('sub/')?`sub/${cat(k)}/${k.split('/')[2]}`:k;
-/* Outros apps era Aplicativos (1.31): fica com a chave antiga, para os lançamentos já feitos continuarem classificados */
-const CHV={'sub/pessoais/outros-apps':'sub/pessoais/aplicativos'};
+/* nomes trocados: Outros apps era Aplicativos e Apostas em Rifa era Apostas com jogos. Ficam com a chave antiga, para os lançamentos já feitos continuarem classificados */
+const CHV={'sub/pessoais/outros-apps':'sub/pessoais/aplicativos','sub/pessoais/apostas-em-rifa':'sub/pessoais/apostas-com-jogos'};
 const FIXED=Object.entries(SUB).flatMap(([c,l])=>l.map(n=>({n,k:CHV[key('sub',c,n)]||key('sub',c,n)})));
 const allSubs=()=>[...FIXED,...mine('sub')],catName=c=>every('despesas').find(x=>seg(x)===c)?.n;
 /* nomes iguais na mesma categoria ganham a origem: Aluguel (Transporte) */

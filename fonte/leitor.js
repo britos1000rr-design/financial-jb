@@ -40,7 +40,7 @@ const R=[[/shopp?ee?\b|\bshpp\b/,'Pessoais','Shopee'],[/mercado ?livre/,'Pessoai
  [/cinema|cinemark|ingresso|teatro|\bshow\b|parque|sympla|eventim|museu|kinoplex/,'Lazer','Passeios'],
  [/papelaria|kalunga|material escolar|materiais escolares/,'Família','Materiais Escolares'],[/escola|colegio|creche|mensalidade escolar/,'Família','Escola'],
  [/academia|smart ?fit|bluefit|natacao|futebol|wellhub|gympass|total ?pass/,'Família','Esportes'],[/curso|udemy|alura|faculdade|universidade|hotmart|duolingo|ingles/,'Família','Cursos'],
- [/apostas?|\bbet|betano|loteria|loterica|sportingbet/,'Pessoais','Apostas com jogos'],
+ [/\brifas?\b/,'Pessoais','Apostas em Rifa'],[/loterias?\b|loterica|mega ?-?sena|lotofacil|lotomania|dupla ?-?sena|timemania|\bquina\b/,'Pessoais','Aposta com Loteria Caixa'],/* apostas em sites: a subcategoria fica para a pessoa escolher */[/apostas?|\bbet|betano|sportingbet/,'Pessoais',''],
  [/calcado|sapato|\btenis\b|centauro|netshoes|arezzo|havaianas/,'Pessoais','Calçados'],[/renner|riachuelo|\bc&a\b|\bcea\b|\bzara\b|marisa|hering|shein|roupa|pernambucanas/,'Pessoais','Roupas'],
  [/salao|cabeleir|barbearia|barbeiro|manicure|\bunha/,'Pessoais','Gastos com beleza'],[/boticario|natura\b|sephora|perfum|cosmetic|estetica|avon/,'Pessoais','Estética'],[/oculos|otica|relogio|joalheria|vivara/,'Pessoais','Acessórios'],
  [/\banuidade\b/,'Despesas Bancárias','Anuidade'],[/(cesta|pacote) (de )?servic|mensalidade (da |de )?(conta|pacote|cesta)/,'Despesas Bancárias','Mensalidades'],[/\btarifas?\b|^tar\b/,'Despesas Bancárias','Tarifas'],[/\biof\b/,'Despesas Bancárias','Outros'],
